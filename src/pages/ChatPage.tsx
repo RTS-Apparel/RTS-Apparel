@@ -68,6 +68,7 @@ export const ChatPage: React.FC = () => {
     const content = input.trim() || (photo ? "Please suggest suitable outfits and colour combinations based on my photo." : "");
     if ((!content && !photo) || isLoading) return;
     const userTurn: ChatTurn = { id: `user-${Date.now()}`, role: "user", content, timestamp: formattedTime(), image: photo };
+    if (/\\b(order place|place an order|place order|order karna|order dena|kharidna|buy now|purchase|mangwana)\\b/i.test(content)) setShowOrderForm(true);
     const history = [...messages, userTurn].slice(-8).map(({ role, content }) => ({ role, content }));
     setMessages((prev) => [...prev, userTurn]);
     setInput("");
