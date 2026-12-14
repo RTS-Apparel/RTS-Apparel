@@ -65,7 +65,7 @@ async function loadLiveContext(env: Env, request: Request, message: string): Pro
       const products = await response.json() as ProductRow[];
       const terms = message.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(term => term.length > 1);
       const ranked = products.map(product => {
-        const haystack = [product.name_en, product.name_ur, product.name_roman_ur, product.description_en, product.categories?.name_en, product.categories?.name_ur].filter(Boolean).join(" ").toLowerCase();
+        const haystack = [product.name_en, product.name_ur, product.name_roman_ur, product.description_en, product.categories?.name_en, product.categories?.name_ur, ...(product.colors || []), ...(product.sizes || [])].filter(Boolean).join(" ").toLowerCase();
         return { product, score: terms.reduce((score, term) => score + (haystack.includes(term) ? 1 : 0), 0) };
       }).sort((a,b) => b.score-a.score);
       const relevant = ranked.filter(x => x.score > 0).slice(0, 12);
