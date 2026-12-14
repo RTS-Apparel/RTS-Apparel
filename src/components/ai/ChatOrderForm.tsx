@@ -1,10 +1,10 @@
 import React, { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Plus, Trash2, ShoppingBag, LoaderCircle } from "lucide-react";
-import { useAuth } from "../hooks/useAuth";
-import { useDataStore } from "../store/dataStore";
-import { supabase, isSupabaseConfigured } from "../lib/supabase";
-import type { PaymentMethod, Product } from "../types";
+import { useAuth } from "../../hooks/useAuth";
+import { useDataStore } from "../../store/dataStore";
+import { supabase, isSupabaseConfigured } from "../../lib/supabase";
+import type { PaymentMethod, Product } from "../../types";
 
 interface DraftItem { productId: string; quantity: number; size: string; color: string; }
 interface Props { onClose: () => void; onOrderPlaced: (orderNumber: string) => void; }
