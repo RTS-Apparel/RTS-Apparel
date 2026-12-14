@@ -106,7 +106,8 @@ export async function aiRecommendations(
 export async function aiChat(
   message: string,
   history: { role: "user" | "assistant"; content: string }[] = [],
-  language: CustomerLanguage = "en"
+  language: CustomerLanguage = "en",
+  image?: string
 ): Promise<AIChatResponse> {
   try {
     const trimmedHistory = history
@@ -119,7 +120,7 @@ export async function aiChat(
     const res = await fetch(`${AI_API_BASE}/chat`, {
       method: "POST",
       headers,
-      body: JSON.stringify({ message: message.trim(), history: trimmedHistory, language }),
+      body: JSON.stringify({ message: message.trim(), history: trimmedHistory, language, image }),
     });
     if (!res.ok) throw new Error("AI chat failed");
     const data = await res.json();
