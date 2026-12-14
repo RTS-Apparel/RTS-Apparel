@@ -138,7 +138,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     if (!message) return json({ success: false, error: "Please enter a message.", reply: "Apna sawal likhein, main madad karta hun." }, 400);
     if (message.length > 4000) return json({ success: false, error: "Message is too long.", reply: "Message thora chhota kar ke dobara bhejein." }, 413);
     const image = typeof body.image === "string" ? body.image : "";
-    if (image && (image.length > 6_000_000 || !/^data:image\\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/.test(image))) {
+    if (image && (image.length > 6_000_000 || !/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/.test(image))) {
       return json({ success: false, error: "Please upload a JPG, PNG or WebP image under 4 MB.", reply: "Photo ka format ya size supported nahi. JPG, PNG ya WebP image 4 MB se chhoti upload karein." }, 413);
     }
     const history: ChatMessage[] = Array.isArray(body.history)
