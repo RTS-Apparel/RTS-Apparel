@@ -28,6 +28,9 @@ export const LoginPage: React.FC = () => {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    if (params.get("password_updated") === "1") {
+      setNotice("Your password has been updated. Please sign in.");
+    }
     const oauthError = params.get("error_description") || params.get("error");
     if (oauthError) {
       setError(oauthError);
