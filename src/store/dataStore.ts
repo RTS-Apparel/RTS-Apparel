@@ -175,7 +175,7 @@ interface DataState {
   updateSiteSettings: (settings: Partial<SiteSettings>) => void;
 }
 
-try { localStorage.removeItem("arts-apparel-data-v8"); } catch {}
+try {\n  localStorage.removeItem("arts-apparel-data-v8");\n  localStorage.removeItem("arts-apparel-data-v9");\n} catch {}
 
 const initialCustomerLang = ((): CustomerLanguage => {
   try {
