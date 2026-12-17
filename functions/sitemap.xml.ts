@@ -1,4 +1,4 @@
-import type { PagesFunction } from "../_lib/cors";
+import type { PagesFunction } from "./_lib/cors";
 
 interface Env {
   SUPABASE_URL?: string;
