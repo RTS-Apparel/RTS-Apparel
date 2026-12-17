@@ -17,6 +17,7 @@ export const ChatOrderForm: React.FC<Props> = ({ onClose, onOrderPlaced }) => {
   const { user } = useAuth();
   const products = useDataStore((s) => s.products);
   const deliveryRates = useDataStore((s) => s.deliveryRates).filter((rate) => rate.is_active);
+  const siteSettings = useDataStore((s) => s.siteSettings);
   const [customerName, setCustomerName] = useState(user?.full_name || "");
   const [phone, setPhone] = useState(user?.phone || "");
   const [city, setCity] = useState("");
@@ -169,10 +170,18 @@ export const ChatOrderForm: React.FC<Props> = ({ onClose, onOrderPlaced }) => {
             </label>
             <label><span className={labelClass}>Payment method</span>
               <select className={inputClass} value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value as PaymentMethod)}>
-                <option value="cod">Cash on Delivery</option><option value="jazzcash">JazzCash</option><option value="easypaisa">EasyPaisa</option><option value="bank_transfer">Bank Transfer</option>
+                <option value="cod">Cash on Delivery</option>
+                {siteSettings.jazzcash_number?.trim() && <option value="jazzcash">JazzCash</option>}
+                {siteSettings.easypaisa_number?.trim() && <option value="easypaisa">EasyPaisa</option>}
+                {siteSettings.bank_name?.trim() && siteSettings.bank_account_title?.trim() && siteSettings.bank_iban?.trim() && <option value="bank_transfer">Bank Transfer</option>}
               </select>
             </label>
           </div>
+          {paymentMethod !== "cod" && <div className={inputClass + " space-y-1"}>
+            {paymentMethod === "jazzcash" && <p>JazzCash: <strong>{siteSettings.jazzcash_number}</strong> · Account title: {siteSettings.bank_account_title}</p>}
+            {paymentMethod === "easypaisa" && <p>EasyPaisa: <strong>{siteSettings.easypaisa_number}</strong> · Account title: {siteSettings.bank_account_title}</p>}
+            {paymentMethod === "bank_transfer" && <p>Bank: <strong>{siteSettings.bank_name}</strong> · Title: {siteSettings.bank_account_title} · IBAN: <strong>{siteSettings.bank_iban}</strong></p>}
+          </div>}
           <label className="block"><span className={labelClass}>Complete delivery address</span><textarea className={inputClass} rows={2} value={address} onChange={(e) => setAddress(e.target.value)} required maxLength={1000} placeholder="House number, street, area..." /></label>
           {paymentMethod !== "cod" && <label className="block"><span className={labelClass}>Transaction / reference number</span><input className={inputClass} value={transactionId} onChange={(e) => setTransactionId(e.target.value)} required /></label>}
           <label className="block"><span className={labelClass}>Extra note (optional)</span><textarea className={inputClass} rows={2} value={note} onChange={(e) => setNote(e.target.value)} maxLength={1000} placeholder="Any delivery or outfit note..." /></label>
