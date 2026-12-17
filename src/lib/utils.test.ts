@@ -57,3 +57,45 @@ test("formatPKR, isUrduText, and slugify work accurately", () => {
   assert.equal(isUrduText("Kurta Shalwar"), false);
   assert.equal(slugify("Kurta Shalwar Collection"), "kurta-shalwar-collection");
 });
+
+test("discount percentages are clamped to the supported range", () => {
+  assert.equal(getEffectiveDiscountPercent({ discount_percent: 140 }), 95);
+  assert.equal(getEffectiveDiscountPercent({ discount_percent: -20 }, { discount_percent: 120 }), 95);
+  assert.equal(getEffectiveDiscountPercent({ discount_percent: -20 }, { discount_percent: -5 }), 0);
+});
+
+test("discounted prices never become negative and cap extreme discounts", () => {
+  assert.equal(calculateDiscountedPrice(-500, 30), 0);
+  assert.equal(calculateDiscountedPrice(1000, 150), 50);
+  assert.equal(calculateDiscountedPrice(1000, -10), 1000);
+});
+
+test("order totals handle empty carts and negative delivery charges safely", () => {
+  assert.deepEqual(calculateOrderTotals([], -500), {
+    originalSubtotal: 0,
+    subtotal: 0,
+    discountAmount: 0,
+    deliveryCharge: 0,
+    totalAmount: 0,
+  });
+});
+
+test("order totals normalize invalid quantities and prices", () => {
+  const totals = calculateOrderTotals(
+    [
+      { price: -100, discountPercent: 20, quantity: 0 },
+      { price: 1250, discountPercent: 10, quantity: 2.9 },
+    ],
+    0
+  );
+  assert.equal(totals.originalSubtotal, 2500);
+  assert.equal(totals.subtotal, 2250);
+  assert.equal(totals.discountAmount, 250);
+  assert.equal(totals.totalAmount, 2250);
+});
+
+test("referral codes and order numbers handle fallback inputs", () => {
+  assert.match(generateReferralCode("", "invalid"), /^RTS-AGEN\\d{3}$/);
+  assert.equal(formatOrderNumber(0, 2026), "RTS-2026-0001");
+  assert.equal(slugify("   "), "");
+});
