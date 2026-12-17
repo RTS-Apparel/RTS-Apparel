@@ -95,7 +95,7 @@ test("order totals normalize invalid quantities and prices", () => {
 });
 
 test("referral codes and order numbers handle fallback inputs", () => {
-  assert.match(generateReferralCode("", "invalid"), /^RTS-AGEN\\d{3}$/);
+  assert.match(generateReferralCode("", "invalid"), /^RTS-AGEN\d{3}$/);
   assert.equal(formatOrderNumber(0, 2026), "RTS-2026-0001");
   assert.equal(slugify("   "), "");
 });
