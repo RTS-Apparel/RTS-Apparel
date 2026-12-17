@@ -932,10 +932,30 @@ export const useDataStore = create<DataState>()(
       },
 
       updateSiteSettings: (settings) => {
-        set((state) => ({
-          siteSettings: { ...state.siteSettings, ...settings },
+        const previous = get().siteSettings;
+        const nextSettings = { ...previous, ...settings };
+        set({ siteSettings: nextSettings });
+
+        if (!isSupabaseConfigured) {
+          set({ siteSettings: previous });
+          get().addToast("Settings could not be saved because the database is unavailable", "error");
+          return;
+        }
+
+        const rows = Object.entries(settings).map(([key, value]) => ({
+          key,
+          value: value == null ? "" : String(value),
+          updated_at: new Date().toISOString(),
         }));
-        get().addToast("Site settings saved");
+
+        void supabase.from("site_settings").upsert(rows, { onConflict: "key" }).then(({ error }) => {
+          if (error) {
+            set({ siteSettings: previous });
+            get().addToast("Site settings could not be saved", "error", error.message);
+            return;
+          }
+          get().addToast("Site settings saved to database");
+        });
       },
     }),
     {
