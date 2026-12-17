@@ -51,6 +51,9 @@ const AgentApply = lazyWithChunkRecovery(() => import("./pages/AgentApply"));
 const ChatPage = lazyWithChunkRecovery(() => import("./pages/ChatPage"));
 
 const Login = lazyWithChunkRecovery(() => import("./pages/auth/Login"));
+const ForgotPassword = lazyWithChunkRecovery(() => import("./pages/auth/ForgotPassword"));
+const ResetPassword = lazyWithChunkRecovery(() => import("./pages/auth/ResetPassword"));
+const LegalPage = lazyWithChunkRecovery(() => import("./pages/LegalPage"));
 const Signup = lazyWithChunkRecovery(() => import("./pages/auth/Signup"));
 const PendingApproval = lazyWithChunkRecovery(() => import("./pages/auth/PendingApproval"));
 
@@ -244,6 +247,9 @@ const AnimatedRoutes: React.FC = () => {
             </StorefrontLayout>
           }
         />
+        <Route path="/privacy" element={<StorefrontLayout><PageMotion><LegalPage /></PageMotion></StorefrontLayout>} />
+        <Route path="/terms" element={<StorefrontLayout><PageMotion><LegalPage /></PageMotion></StorefrontLayout>} />
+        <Route path="/returns" element={<StorefrontLayout><PageMotion><LegalPage /></PageMotion></StorefrontLayout>} />
 
         {/* Secret Agent Application Page (no public links) */}
         <Route
@@ -268,6 +274,8 @@ const AnimatedRoutes: React.FC = () => {
             </StorefrontLayout>
           }
         />
+        <Route path="/forgot-password" element={<StorefrontLayout><PageMotion><ForgotPassword /></PageMotion></StorefrontLayout>} />
+        <Route path="/reset-password" element={<StorefrontLayout><PageMotion><ResetPassword /></PageMotion></StorefrontLayout>} />
         <Route
           path="/signup"
           element={
