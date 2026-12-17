@@ -78,34 +78,9 @@ export const LoginPage: React.FC = () => {
           .single();
 
         if (!userData) {
-          // User exists in auth but not in users table — create entry
-          const defaultName = data.user.email?.split("@")[0] || "User";
-          await supabase.from("users").insert({
-            id: data.user.id,
-            full_name: defaultName,
-            role: "customer",
-            is_approved: false,
-            is_blocked: false,
-          });
-          const createdUser: User = {
-            id: data.user.id,
-            email: data.user.email || normalizedEmail,
-            full_name: defaultName,
-            phone: "",
-            role: "customer",
-            referral_code: null,
-            is_approved: false,
-            is_blocked: false,
-            created_at: new Date().toISOString(),
-          };
-          setAuth({
-            user: createdUser,
-            role: "customer",
-            session: data.session,
-            isLoading: false,
-          });
+          await supabase.auth.signOut();
+          setError("Account profile load nahi ho saka. Support se rabta karein.");
           setLoading(false);
-          navigate("/account");
           return;
         }
 
@@ -149,52 +124,12 @@ export const LoginPage: React.FC = () => {
         return;
       }
 
-      // If Supabase returned an auth error and email doesn't match local fallback users, return error
-      const localUsers = useDataStore.getState().users;
-      const localMatch = localUsers.find(
-        (u) => u.email?.toLowerCase() === normalizedEmail
-      );
-      if (!localMatch) {
-        setError("Email ya password galat hai. Dobara try karo.");
-        setLoading(false);
-        return;
-      }
-    }
-
-    // Local / Demo user verification when Supabase is not configured or for seeded accounts
-    const users = useDataStore.getState().users;
-    const matched = users.find(
-      (u) => u.email?.toLowerCase() === normalizedEmail
-    );
-
-    if (!matched || loginPassword.trim().length < 4) {
       setError("Email ya password galat hai. Dobara try karo.");
       setLoading(false);
       return;
     }
 
-    if (matched.is_blocked) {
-      setError("Aapka account block kar diya gaya hai.");
-      setLoading(false);
-      return;
-    }
-
-    setAuth({
-      user: matched,
-      role: matched.role,
-      session: { user: { id: matched.id, email: matched.email } },
-      isLoading: false,
-    });
-
-    if (matched.role === "admin") {
-      navigate("/admin");
-    } else if (matched.role === "agent" && matched.is_approved) {
-      navigate("/team");
-    } else if (matched.role === "agent" && !matched.is_approved) {
-      navigate("/pending-approval");
-    } else {
-      navigate("/account");
-    }
+    setError("Secure login service is not configured. Please try again later.");
     setLoading(false);
   }
 
