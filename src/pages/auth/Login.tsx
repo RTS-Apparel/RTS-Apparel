@@ -22,6 +22,7 @@ export const LoginPage: React.FC = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string>("");
+  const [notice, setNotice] = useState<string>("");
   const [googleCallback, setGoogleCallback] = useState(false);
   const navigate = useNavigate();
 
@@ -33,7 +34,7 @@ export const LoginPage: React.FC = () => {
     } else if (params.get("google") === "1") {
       setGoogleCallback(true);
     }
-    if (params.has("google") || params.has("error")) {
+    if (params.has("google") || params.has("error") || params.has("password_updated")) {
       window.history.replaceState({}, document.title, window.location.pathname);
     }
   }, []);
@@ -156,6 +157,7 @@ export const LoginPage: React.FC = () => {
           </h1>
         </div>
 
+        {notice && <div role="status" className="p-3 rounded-md bg-green-50 border border-green-200 text-xs text-green-800">{notice}</div>}
         {error && (
           <div className="p-3 rounded-[6px] bg-[#F8D7DA] border border-[#E63946] text-xs text-[#E63946] font-medium flex items-center gap-2">
             <AlertCircle size={16} className="shrink-0" />
@@ -211,6 +213,9 @@ export const LoginPage: React.FC = () => {
                 )}
               </button>
             </div>
+          </div>
+          <div className="flex justify-end -mt-2">
+            <Link to="/forgot-password" className="text-xs font-semibold text-[#E63946] hover:underline">Forgot password?</Link>
           </div>
           <button
             type="submit"
