@@ -657,6 +657,28 @@ export function App() {
     let cancelled = false;
 
     supabase
+      .from("site_settings")
+      .select("key,value")
+      .then(({ data, error }) => {
+        if (cancelled) return;
+        if (error) {
+          console.error("Unable to load site settings:", error.message);
+          return;
+        }
+        const settings = Object.fromEntries((data || []).map((row: { key: string; value: string }) => [row.key, row.value]));
+        useDataStore.setState((state) => ({
+          siteSettings: { ...state.siteSettings, ...settings },
+        }));
+      });
+
+    return () => { cancelled = true; };
+  }, []);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    let cancelled = false;
+
+    supabase
       .from("city_delivery_rates")
       .select("*")
       .eq("is_active", true)
