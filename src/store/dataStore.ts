@@ -175,7 +175,10 @@ interface DataState {
   updateSiteSettings: (settings: Partial<SiteSettings>) => void;
 }
 
-try {\n  localStorage.removeItem("arts-apparel-data-v8");\n  localStorage.removeItem("arts-apparel-data-v9");\n} catch {}
+try {
+  localStorage.removeItem("arts-apparel-data-v8");
+  localStorage.removeItem("arts-apparel-data-v9");
+} catch {}
 
 const initialCustomerLang = ((): CustomerLanguage => {
   try {
@@ -936,19 +939,10 @@ export const useDataStore = create<DataState>()(
       },
     }),
     {
-      name: "arts-apparel-data-v9",
+      name: "arts-apparel-data-v10",
       partialize: (state) => ({
-        categories: state.categories,
-        products: state.products,
-        users: state.users,
-        orders: state.orders,
-        orderItems: state.orderItems,
-        commissions: state.commissions,
-        withdrawalRequests: state.withdrawalRequests,
-        deliveryRates: state.deliveryRates,
-        banners: state.banners,
-        siteSettings: state.siteSettings,
-        addresses: state.addresses,
+        // Only non-sensitive presentation preferences remain in browser storage.
+        // Customer records, orders, addresses, and payment settings are fetched from Supabase.
         wishlist: state.wishlist,
         language: state.language,
         adminLanguage: state.adminLanguage,
