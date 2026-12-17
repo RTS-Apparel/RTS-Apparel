@@ -1,3 +1,5 @@
+import type { PagesFunction } from "../_lib/cors";
+
 interface Env {
   SUPABASE_URL?: string;
   VITE_SUPABASE_ANON_KEY?: string;
