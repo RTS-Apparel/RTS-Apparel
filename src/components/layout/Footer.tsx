@@ -168,6 +168,15 @@ export const Footer: React.FC = () => {
               </Link>
             </li>
             <li>
+              <Link to="/privacy" className="text-[#CCCCCC] hover:text-[#E63946] transition-colors">Privacy Policy</Link>
+            </li>
+            <li>
+              <Link to="/terms" className="text-[#CCCCCC] hover:text-[#E63946] transition-colors">Terms &amp; Conditions</Link>
+            </li>
+            <li>
+              <Link to="/returns" className="text-[#CCCCCC] hover:text-[#E63946] transition-colors">Returns &amp; Exchanges</Link>
+            </li>
+            <li>
               <Link
                 to="/join-arts-team"
                 className="text-[#CCCCCC] hover:text-[#E63946] transition-colors"
