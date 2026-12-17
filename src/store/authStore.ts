@@ -165,29 +165,12 @@ export const useAuthStore = create<AuthState>()(
                 .single();
 
               if (!userData) {
-                const newEntry = {
-                  id: authData.user.id,
-                  full_name: authData.user.email?.split("@")[0] || "User",
-                  role: "customer" as UserRole,
-                  is_approved: false,
-                  is_blocked: false,
+                await supabase.auth.signOut();
+                set({ user: null, role: null, session: null, currentUserId: null, isLoading: false });
+                return {
+                  success: false,
+                  error: "Account profile could not be loaded. Please contact support.",
                 };
-                await supabase.from("users").insert(newEntry);
-                const createdUser: User = {
-                  ...newEntry,
-                  email: authData.user.email || cleanEmail,
-                  phone: "",
-                  referral_code: null,
-                  created_at: new Date().toISOString(),
-                };
-                set({
-                  user: createdUser,
-                  role: createdUser.role,
-                  session: authData.session,
-                  currentUserId: createdUser.id,
-                  isLoading: false,
-                });
-                return { success: true, user: createdUser };
               }
 
               if (userData.is_blocked) {
