@@ -389,24 +389,24 @@ export const CheckoutPage: React.FC = () => {
                   sub: t.codSub,
                   icon: Banknote,
                 },
-                {
+                ...(siteSettings.jazzcash_number?.trim() ? [{
                   id: "jazzcash",
                   title: t.jazzcashTitle,
                   sub: `Account: ${siteSettings.jazzcash_number}`,
                   icon: Smartphone,
-                },
-                {
+                }] : []),
+                ...(siteSettings.easypaisa_number?.trim() ? [{
                   id: "easypaisa",
                   title: t.easypaisaTitle,
                   sub: `Account: ${siteSettings.easypaisa_number}`,
                   icon: Smartphone,
-                },
-                {
+                }] : []),
+                ...(siteSettings.bank_name?.trim() && siteSettings.bank_account_title?.trim() && siteSettings.bank_iban?.trim() ? [{
                   id: "bank_transfer",
                   title: t.bankTransferTitle,
                   sub: siteSettings.bank_name,
                   icon: Building2,
-                },
+                }] : []),
               ].map((method) => {
                 const MethodIcon = method.icon;
                 return (
@@ -436,6 +436,11 @@ export const CheckoutPage: React.FC = () => {
                 );
               })}
             </div>
+            {!siteSettings.jazzcash_number?.trim() && !siteSettings.easypaisa_number?.trim() && !(siteSettings.bank_name?.trim() && siteSettings.bank_account_title?.trim() && siteSettings.bank_iban?.trim()) && (
+              <p className="rounded-lg bg-[#F5F5F5] px-3 py-2 text-[11px] text-[#666666]">
+                Filhal Cash on Delivery available hai. Digital transfer options Admin Settings mein account details save hone ke baad show hongi.
+              </p>
+            )}
 
             {paymentMethod !== "cod" && (
               <div className="p-4 rounded-xl bg-[#F5F5F5] border border-[#E0E0E0] space-y-3 text-xs">
