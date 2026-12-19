@@ -21,6 +21,7 @@ import { calculateDiscountedPrice, formatPKR } from "../lib/utils";
 import { CUSTOMER_TRANSLATIONS, getProductName } from "../lib/i18n";
 import { pageVariants, buttonHover, buttonTap } from "../lib/animations";
 import { PageHeading } from "../components/layout/PageHeading";
+import { STORE_POLICIES, getConfiguredPaymentMethods } from "../lib/storePolicies";
 
 const PAKISTAN_CITIES = [
   "Abbottabad", "Ahmedpur East", "Ali Pur", "Arifwala", "Attock", "Badin",
@@ -59,6 +60,7 @@ export const CheckoutPage: React.FC = () => {
   const t = CUSTOMER_TRANSLATIONS[language];
 
   const deliveryRates = allDeliveryRates.filter((r) => r.is_active);
+  const configuredPaymentMethods = getConfiguredPaymentMethods(siteSettings);
 
   const [customerName, setCustomerName] = useState(user?.full_name || "");
   const [customerPhone, setCustomerPhone] = useState(user?.phone || "");
@@ -74,9 +76,7 @@ export const CheckoutPage: React.FC = () => {
   const isOtherCity = selectedCity === "Other";
   const finalDeliveryCity = isOtherCity ? otherCity.trim() : selectedCity;
   const selectedCityRate =
-    selectedCity === "Sadiqabad"
-      ? 0
-      : deliveryRates.find((r) => r.city_name === selectedCity)?.charge ?? 250;
+    deliveryRates.find((r) => r.city_name === selectedCity)?.charge ?? STORE_POLICIES.delivery.fallbackCharge;
   const grandTotal = totals.subtotal + selectedCityRate;
 
   if (enrichedItems.length === 0) {
@@ -276,7 +276,7 @@ export const CheckoutPage: React.FC = () => {
                   required
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
-                  placeholder="03058165623"
+                  placeholder="e.g. 03XX-XXXXXXX"
                   className="w-full h-11 px-3.5 rounded-[6px] bg-[#FFFFFF] border border-[#E0E0E0] text-sm font-mono text-[#1A1A1A] placeholder:text-[#999999] focus:border-2 focus:border-[#E63946] focus:outline-none"
                 />
               </div>
@@ -389,19 +389,19 @@ export const CheckoutPage: React.FC = () => {
                   sub: t.codSub,
                   icon: Banknote,
                 },
-                ...(siteSettings.jazzcash_number?.trim() ? [{
+                ...(configuredPaymentMethods.includes("jazzcash") ? [{
                   id: "jazzcash",
                   title: t.jazzcashTitle,
                   sub: `Account: ${siteSettings.jazzcash_number}`,
                   icon: Smartphone,
                 }] : []),
-                ...(siteSettings.easypaisa_number?.trim() ? [{
+                ...(configuredPaymentMethods.includes("easypaisa") ? [{
                   id: "easypaisa",
                   title: t.easypaisaTitle,
                   sub: `Account: ${siteSettings.easypaisa_number}`,
                   icon: Smartphone,
                 }] : []),
-                ...(siteSettings.bank_name?.trim() && siteSettings.bank_account_title?.trim() && siteSettings.bank_iban?.trim() ? [{
+                ...(configuredPaymentMethods.includes("bank_transfer") ? [{
                   id: "bank_transfer",
                   title: t.bankTransferTitle,
                   sub: siteSettings.bank_name,
@@ -436,9 +436,9 @@ export const CheckoutPage: React.FC = () => {
                 );
               })}
             </div>
-            {!siteSettings.jazzcash_number?.trim() && !siteSettings.easypaisa_number?.trim() && !(siteSettings.bank_name?.trim() && siteSettings.bank_account_title?.trim() && siteSettings.bank_iban?.trim()) && (
+            {configuredPaymentMethods.length === 1 && (
               <p className="rounded-lg bg-[#F5F5F5] px-3 py-2 text-[11px] text-[#666666]">
-                Filhal Cash on Delivery available hai. Digital transfer options Admin Settings mein account details save hone ke baad show hongi.
+                {STORE_POLICIES.payments.digitalMethodsMessage}
               </p>
             )}
 
