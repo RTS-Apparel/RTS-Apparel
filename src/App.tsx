@@ -153,12 +153,53 @@ const AnimatedRoutes: React.FC = () => {
       "/login": { title: "Sign In", description: "Sign in to your ARTS APPAREL account." },
       "/signup": { title: "Create an Account", description: "Create your ARTS APPAREL customer account." },
       "/assistant": { title: "AI Fashion Assistant", description: "Get product and outfit styling help from ARTS APPAREL." },
+      "/join-arts-team": { title: "Join the ARTS APPAREL Team", description: "Apply to become an ARTS APPAREL agent partner." },
+      "/forgot-password": { title: "Forgot Password", description: "Request a secure password reset link for your ARTS APPAREL account." },
+      "/reset-password": { title: "Reset Password", description: "Set a new password for your ARTS APPAREL account." },
+      "/pending-approval": { title: "Account Pending Approval", description: "Check the status of your ARTS APPAREL agent application." },
+      "/account": { title: "My Account", description: "Manage your ARTS APPAREL customer account." },
+      "/account/orders": { title: "My Orders", description: "View your ARTS APPAREL order history." },
+      "/account/profile": { title: "My Profile", description: "Manage your ARTS APPAREL profile details." },
+      "/account/addresses": { title: "Saved Addresses", description: "Manage your saved delivery addresses." },
+      "/account/wishlist": { title: "My Wishlist", description: "View products saved to your ARTS APPAREL wishlist." },
+      "/team/login": { title: "Agent Sign In", description: "Sign in to the ARTS APPAREL agent portal." },
+      "/team": { title: "Agent Dashboard", description: "Manage your ARTS APPAREL agent account." },
+      "/team/referrals": { title: "Agent Referrals", description: "Review your assigned ARTS APPAREL referrals." },
+      "/team/commission": { title: "Agent Commission", description: "Review your ARTS APPAREL commission records." },
+      "/team/withdrawal": { title: "Agent Withdrawals", description: "Review your ARTS APPAREL withdrawal requests." },
+      "/team/profile": { title: "Agent Profile", description: "Manage your ARTS APPAREL agent profile." },
+      "/admin/login": { title: "Admin Sign In", description: "Sign in to the ARTS APPAREL administration portal." },
+      "/admin": { title: "Store Administration", description: "Manage the ARTS APPAREL online store." },
+      "/admin/dashboard": { title: "Admin Dashboard", description: "Store overview and management tools." },
+      "/admin/products": { title: "Manage Products", description: "Manage the ARTS APPAREL product catalogue." },
+      "/admin/products/new": { title: "Add Product", description: "Add a product to the ARTS APPAREL catalogue." },
+      "/admin/categories": { title: "Manage Categories", description: "Manage ARTS APPAREL product categories." },
+      "/admin/orders": { title: "Manage Orders", description: "Review and manage customer orders." },
+      "/admin/customers": { title: "Manage Customers", description: "Manage ARTS APPAREL customer accounts." },
+      "/admin/discounts": { title: "Manage Discounts", description: "Manage product and category discounts." },
+      "/admin/team": { title: "Manage Agents", description: "Review ARTS APPAREL agent applications and accounts." },
+      "/admin/commissions": { title: "Manage Commissions", description: "Review agent commission records." },
+      "/admin/withdrawals": { title: "Manage Withdrawals", description: "Review agent payout requests." },
+      "/admin/delivery": { title: "Delivery Settings", description: "Manage delivery city rates." },
+      "/admin/banners": { title: "Manage Banners", description: "Manage ARTS APPAREL storefront banners." },
+      "/admin/reports": { title: "Store Reports", description: "Review ARTS APPAREL store reports." },
+      "/admin/settings": { title: "Store Settings", description: "Manage ARTS APPAREL store settings." },
+      "*": { title: "Page Not Found", description: "The requested ARTS APPAREL page could not be found." },
     };
+    const dynamicPage = segments[0] === "order-confirmation"
+      ? { title: "Order Confirmation", description: "Review your ARTS APPAREL order confirmation." }
+      : segments[0] === "account" && segments[1] === "orders" && segments[2]
+      ? { title: "Order Details", description: "Review your ARTS APPAREL order details." }
+      : segments[0] === "admin" && segments[1] === "orders" && segments[2]
+      ? { title: "Admin Order Details", description: "Review and manage this ARTS APPAREL order." }
+      : segments[0] === "admin" && segments[1] === "products" && segments[2] && segments[2] !== "new"
+      ? { title: "Edit Product", description: "Edit an ARTS APPAREL catalogue product." }
+      : undefined;
     const page = product
       ? { title: product.name_en + " | ARTS APPAREL", description: product.name_en + " in " + (product.colors || []).join(", ") + ". Available sizes: " + (product.sizes || []).join(", ") + "." }
       : category
       ? { title: category.name_en + " | ARTS APPAREL", description: "Browse available " + category.name_en + " in the ARTS APPAREL catalogue." }
-      : staticPages[location.pathname] || { title: "ARTS APPAREL | Men's Fashion Pakistan", description: "Explore the ARTS APPAREL online clothing catalogue." };
+      : dynamicPage || staticPages[location.pathname] || staticPages["*"];
     document.title = page.title + (page.title.includes("ARTS APPAREL") ? "" : " | ARTS APPAREL");
     const setMeta = (key: string, value: string, attribute: "name" | "property" = "name") => {
       const selector = 'meta[' + attribute + '="' + key + '"]';
@@ -179,7 +220,8 @@ const AnimatedRoutes: React.FC = () => {
     setMeta("twitter:card", "summary_large_image");
     setMeta("twitter:title", document.title);
     setMeta("twitter:description", page.description);
-    setMeta("robots", location.pathname.startsWith("/admin") || location.pathname.startsWith("/account") || location.pathname.startsWith("/team") ? "noindex,nofollow" : "index,follow");
+    const privatePage = ["/admin", "/account", "/team", "/login", "/signup", "/forgot-password", "/reset-password", "/checkout", "/cart", "/order-confirmation", "/track"].some((prefix) => location.pathname === prefix || location.pathname.startsWith(prefix + "/"));
+    setMeta("robots", privatePage ? "noindex,nofollow" : "index,follow");
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement("link");
