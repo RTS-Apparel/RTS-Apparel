@@ -464,9 +464,10 @@ export function getCategoryName(
   lang: CustomerLanguage | AdminLanguage
 ): string {
   if (!cat) return "";
-  if (lang === "ur") return cat.name_ur || cat.name_en;
-  if (lang === "roman_ur") return cat.name_roman_ur || cat.name_en;
-  return cat.name_en;
+  const canonicalName = cat.slug === "shalwar-qamiz" ? "Shalwar Qameez" : cat.name_en;
+  if (lang === "ur") return cat.name_ur || canonicalName;
+  if (lang === "roman_ur") return cat.name_roman_ur || canonicalName;
+  return canonicalName;
 }
 
 export function getProductName(
