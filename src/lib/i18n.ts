@@ -287,13 +287,13 @@ export const CUSTOMER_TRANSLATIONS: Record<
     inStock: "stock mein",
 
     // Home Page
-    heroBadge: "Lahore Flagship Atelier · Sardiyon Ka Collection 2026",
+    heroBadge: "ARTS APPAREL · Men’s Fashion",
     joinAgentNetwork: "Partner Agent Network Join Karein",
     heroPriceCaption: "Product details from the current catalogue",
     trustDelivery: "City-Based Delivery Charges",
     trustExchange: "Returns & Exchanges",
     trustPayments: "Cash on Delivery",
-    trustReferral: "Partner Referral Code: ARTS-ALI123",
+    trustReferral: "Agent order assignments are managed by the store admin.",
     sec1Kicker: "01. Libas Ki Iqsam",
     shopByCategory: "Category Ke Mutabiq Khareedari",
     browseAllGarments: "Tamam Libas Dekhein →",
@@ -381,7 +381,7 @@ export const CUSTOMER_TRANSLATIONS: Record<
 
     // Footer
     footerTagline:
-      "Pakistan ka premium men's fashion brand — Lahore mein tayyar karda Karandi Kurtas, shirts aur jackets.",
+      "ARTS APPAREL ke online catalogue mein mojood mardon ke libas dekhein.",
     collections: "Collections",
     clientCare: "Customer Care",
     conciergePayments: "Rabta Aur Payments",
