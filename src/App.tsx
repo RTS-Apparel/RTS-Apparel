@@ -7,7 +7,6 @@ import Footer from "./components/layout/Footer";
 import { CartDrawer } from "./components/cart/CartDrawer";
 import { ToastContainer } from "./components/common/Toast";
 import { CustomCursor } from "./components/common/CustomCursor";
-import { PageLoader } from "./components/common/PageLoader";
 import { ProtectedRoute } from "./components/common/ProtectedRoute";
 import { pageVariants } from "./lib/animations";
 import { useAuthStore } from "./store/authStore";
@@ -954,7 +953,6 @@ export function App() {
 
   return (
     <BrowserRouter>
-      <PageLoader />
       <CustomCursor />
       <AnimatedRoutes />
     </BrowserRouter>
