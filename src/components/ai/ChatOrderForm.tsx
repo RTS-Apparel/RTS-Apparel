@@ -167,8 +167,8 @@ export const ChatOrderForm: React.FC<Props> = ({ onClose, onOrderPlaced }) => {
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label><span className={labelClass}>Delivery city</span>
-              <input className={inputClass} list="rts-order-cities" value={city} onChange={(e) => setCity(e.target.value)} placeholder="Enter your city" required maxLength={100} />
-              <datalist id="rts-order-cities">{deliveryRates.map((rate) => <option key={rate.id} value={rate.city_name} />)}</datalist>
+              <input className={inputClass} list="arts-order-cities" value={city} onChange={(e) => setCity(e.target.value)} placeholder="Enter your city" required maxLength={100} />
+              <datalist id="arts-order-cities">{deliveryRates.map((rate) => <option key={rate.id} value={rate.city_name} />)}</datalist>
             </label>
             <label><span className={labelClass}>Payment method</span>
               <select className={inputClass} value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value as PaymentMethod)}>
