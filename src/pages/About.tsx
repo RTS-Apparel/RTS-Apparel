@@ -27,7 +27,7 @@ export const AboutPage: React.FC = () => {
         </p>
         <h2 className="text-3xl sm:text-5xl font-serif-display font-bold text-[#1A1A1A]">
           ARTS APPAREL — Where Pakistani Men Dress Sharp.
-        </h1>
+        </h2>
         <p className="text-base text-[#666666] leading-relaxed">
           ARTS APPAREL is a men's clothing retailer based in Sadiqabad,
           Pakistan. Browse the products currently listed in our online catalogue
