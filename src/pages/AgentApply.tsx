@@ -227,7 +227,7 @@ export const AgentApplyPage: React.FC = () => {
               required
               value={whatsapp}
               onChange={(e) => setWhatsapp(e.target.value)}
-              placeholder="0305-8165623"
+              placeholder="e.g. 03XX-XXXXXXX"
               className="w-full h-11 px-3.5 rounded-[6px] bg-[#FFFFFF] border border-[#E0E0E0] text-sm font-mono text-[#1A1A1A] placeholder:text-[#999999] focus:border-2 focus:border-[#E63946] focus:outline-none"
             />
           </div>
