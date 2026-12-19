@@ -71,7 +71,11 @@ export const HomePage: React.FC = () => {
   const heroWords = heroTitle.split(/\s+/);
 
   const featuredIds = new Set(featuredProducts.map((product) => product.id));
-  const remainingArrivals = newArrivals.filter((product) => !featuredIds.has(product.id));
+  const remainingArrivals = newArrivals.length > 0
+    ? newArrivals.filter((product) => !featuredIds.has(product.id))
+    : featuredProducts.length === 0 && saleProducts.length === 0
+    ? activeProducts
+    : [];
   const displayedIds = new Set([...featuredProducts, ...remainingArrivals].map((product) => product.id));
   const displaySale = saleProducts.filter((product) => !displayedIds.has(product.id));
   const heroCategory = heroBanner ? categories.find((category) => activeProducts.some((product) =>
@@ -279,8 +283,8 @@ export const HomePage: React.FC = () => {
         ))}
       </section>
 
-      {/* Categories Showcase — 5 categories (Shirts, Trousers, Kurta Shalwar, Hoodies, Jackets), each with product count badge */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-8">
+      {/* Only categories with active products are shown */}
+      {visibleCategories.length > 0 && <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-8">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -297,7 +301,7 @@ export const HomePage: React.FC = () => {
             </h2>
           </div>
           <Link
-            to="/search"
+            to="/products/all"
             className="text-xs font-semibold text-[#E63946] hover:underline"
           >
             {t.browseAllGarments}
@@ -350,7 +354,7 @@ export const HomePage: React.FC = () => {
             );
           })}
         </div>
-      </section>
+      </section>}
 
       {/* Featured Collection (demoProducts where is_featured=true) */}
       {featuredProducts.length > 0 && <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-8">
