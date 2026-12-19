@@ -17,11 +17,11 @@ export const pageVariants: Variants = {
 };
 
 export const cardVariants: Variants = {
-  initial: { opacity: 0, y: 60 },
+  initial: { opacity: 1, y: 0 },
   animate: (i: number = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.1, duration: 0.45, ease: "easeOut" },
+    transition: { duration: 0.15, ease: "easeOut" },
   }),
   hover: {
     y: -12,
