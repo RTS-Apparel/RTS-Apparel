@@ -124,6 +124,8 @@ const StorefrontLayout: React.FC<{ children: React.ReactNode }> = ({
 const AnimatedRoutes: React.FC = () => {
   const location = useLocation();
   const navigationType = useNavigationType();
+  const catalogueProducts = useDataStore((state) => state.products);
+  const catalogueCategories = useDataStore((state) => state.categories);
 
   useEffect(() => {
     if (location.hash) {
@@ -185,7 +187,7 @@ const AnimatedRoutes: React.FC = () => {
       document.head.appendChild(canonical);
     }
     canonical.href = "https://artsapparelsdk.com" + location.pathname + (location.pathname === "/products/all" && location.search.includes("featured=true") ? "?featured=true" : "");
-  }, [location.pathname, location.search, location.hash, navigationType]);
+  }, [location.pathname, location.search, location.hash, navigationType, catalogueProducts, catalogueCategories]);
 
   return (
     <AnimatePresence mode="wait">
