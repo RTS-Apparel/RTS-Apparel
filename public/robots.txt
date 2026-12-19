@@ -1,4 +1,11 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /account
+Disallow: /team
+Disallow: /login
+Disallow: /signup
+Disallow: /checkout
+Disallow: /cart
 
 Sitemap: https://artsapparelsdk.com/sitemap.xml
