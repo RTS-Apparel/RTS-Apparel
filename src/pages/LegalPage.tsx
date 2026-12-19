@@ -1,6 +1,7 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { PageHeading } from "../components/layout/PageHeading";
+import { STORE_POLICIES } from "../lib/storePolicies";
 
 type LegalSection = { heading: string; paragraphs: string[] };
 
@@ -22,7 +23,7 @@ const pages: Record<string, { title: string; subtitle: string; sections: LegalSe
     sections: [
       { heading: "Orders and availability", paragraphs: ["Submitting an order is a request to purchase. Orders are subject to product availability, stock validation, delivery details and confirmation by ARTS APPAREL. Product images are illustrative; colours may look slightly different on different screens."] },
       { heading: "Prices and payments", paragraphs: ["Prices are displayed in Pakistani Rupees (PKR). The final order total, including applicable delivery charges and discounts, is shown at checkout. Digital payment instructions and account details must be checked on the website at the time of purchase. Never send passwords, OTPs or card PINs to anyone."] },
-      { heading: "Delivery", paragraphs: ["Delivery estimates are indicative and can vary by city, courier conditions, weather and other circumstances outside our control. Please provide a complete and reachable delivery address and phone number."] },
+      { heading: "Delivery", paragraphs: [STORE_POLICIES.delivery.customerMessage + " Delivery timing is confirmed with the customer after order placement. Please provide a complete and reachable delivery address and phone number."] },
       { heading: "Accounts and acceptable use", paragraphs: ["You are responsible for keeping your account credentials private and for providing accurate order information. Do not misuse the website, attempt unauthorised access, submit fraudulent orders or interfere with store services."] },
       { heading: "Changes and contact", paragraphs: ["We may update these terms when store services or requirements change. The version published on this page applies from its displayed publication date. For questions, contact artsapparel@gmail.com or WhatsApp 03058165623."] },
     ],
@@ -31,10 +32,10 @@ const pages: Record<string, { title: string; subtitle: string; sections: LegalSe
     title: "Return & Exchange Policy",
     subtitle: "Our current return and exchange requirements",
     sections: [
-      { heading: "Return window and condition", paragraphs: ["Please contact ARTS APPAREL within 7 days of receiving your order if you need to request a return. Items must be unworn, unused and returned with their original tags attached. Keep the original packaging until your request is reviewed."] },
+      { heading: "Return window and condition", paragraphs: ["Please contact ARTS APPAREL within " + STORE_POLICIES.returns.requestWindowDays + " days of receiving your order if you need to request a return. " + STORE_POLICIES.returns.condition + " Keep the original packaging until your request is reviewed."] },
       { heading: "How to request help", paragraphs: ["Share your order number, registered phone number and a brief description of the issue with our support team before sending an item back. We will confirm the next steps and whether the request is eligible."] },
-      { heading: "Size exchanges", paragraphs: ["Size exchanges depend on stock availability. An exchange is not confirmed until our team checks the requested size and confirms it with you."] },
-      { heading: "Refunds and delivery costs", paragraphs: ["Refund method, return shipping arrangements and any applicable delivery costs will be confirmed by our team after reviewing the request. Do not assume a refund or exchange is approved until you receive confirmation."] },
+      { heading: "Size exchanges", paragraphs: [STORE_POLICIES.returns.exchangeAvailability] },
+      { heading: "Refunds and delivery costs", paragraphs: [STORE_POLICIES.returns.shippingAndRefunds + " Do not assume a refund or exchange is approved until you receive confirmation."] },
       { heading: "Contact", paragraphs: ["For return or exchange assistance, contact WhatsApp 03058165623 or email artsapparel@gmail.com and include your order number."] },
     ],
   },
