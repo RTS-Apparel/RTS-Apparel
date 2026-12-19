@@ -16,6 +16,7 @@ import { useCart } from "../../hooks/useCart";
 import { CUSTOMER_TRANSLATIONS, getCategoryName } from "../../lib/i18n";
 import { CustomerLanguage } from "../../types";
 import { CategoryIcon } from "../common/CategoryIcon";
+import { BrandLogo } from "../common/BrandLogo";
 
 export const Navbar: React.FC<{ onMenuClick: () => void }> = ({ onMenuClick }) => {
   const categories = useDataStore((s) => s.categories);
@@ -177,15 +178,7 @@ export const Navbar: React.FC<{ onMenuClick: () => void }> = ({ onMenuClick }) =
               aria-label="ARTS APPAREL Home"
               className="inline-flex min-w-0 flex-1 items-center justify-start gap-2 sm:gap-3"
             >
-              <img
-                src="/images/arts-apparel-complete-header.svg"
-                alt="ARTS Apparel — premium garment wordmark"
-                className="block h-auto w-[min(34vw,150px)] max-h-[44px] object-contain sm:w-[min(34vw,290px)] sm:max-h-[76px] lg:w-[320px] lg:max-h-[88px]"
-                width={720}
-                height={250}
-                fetchPriority="high"
-                decoding="async"
-              />
+<BrandLogo size="sm" variant="light" className="shrink-0" />
             </Link>
           </div>
         </div>
