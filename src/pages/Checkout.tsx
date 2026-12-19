@@ -319,7 +319,7 @@ export const CheckoutPage: React.FC = () => {
                   city.toLowerCase().includes(citySearch.trim().toLowerCase())
                 ).map((city) => (
                   <option key={city} value={city}>
-                    {city} — {city === "Sadiqabad" ? "Free Delivery" : formatPKR(250)}
+                    {city} — {selectedCityRate === 0 ? "No delivery charge" : formatPKR(selectedCityRate)}
                   </option>
                 ))}
                 <option value="Other">
