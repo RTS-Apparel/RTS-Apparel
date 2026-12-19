@@ -5,6 +5,7 @@ import { useAuth } from "../../hooks/useAuth";
 import { useDataStore } from "../../store/dataStore";
 import { supabase, isSupabaseConfigured } from "../../lib/supabase";
 import type { PaymentMethod, Product } from "../../types";
+import { getConfiguredPaymentMethods } from "../../lib/storePolicies";
 
 interface DraftItem { productId: string; quantity: number; size: string; color: string; }
 interface Props { onClose: () => void; onOrderPlaced: (orderNumber: string) => void; }
@@ -18,6 +19,7 @@ export const ChatOrderForm: React.FC<Props> = ({ onClose, onOrderPlaced }) => {
   const products = useDataStore((s) => s.products);
   const deliveryRates = useDataStore((s) => s.deliveryRates).filter((rate) => rate.is_active);
   const siteSettings = useDataStore((s) => s.siteSettings);
+  const configuredPaymentMethods = getConfiguredPaymentMethods(siteSettings);
   const [customerName, setCustomerName] = useState(user?.full_name || "");
   const [phone, setPhone] = useState(user?.phone || "");
   const [city, setCity] = useState("");
@@ -52,30 +54,30 @@ export const ChatOrderForm: React.FC<Props> = ({ onClose, onOrderPlaced }) => {
     event.preventDefault();
     setError("");
     if (!user) {
-      setError("Order place karne ke liye pehle apne account mein sign in karein.");
+      setError("Please sign in to your account before placing an order.");
       return;
     }
     if (!isSupabaseConfigured) {
-      setError("Secure order service abhi configured nahi. Store support se rabta karein.");
+      setError("The secure order service is not configured. Please contact store support.");
       return;
     }
     if (!customerName.trim() || !phone.trim() || !city.trim() || !address.trim()) {
-      setError("Naam, phone, city aur complete delivery address zaroori hain.");
+      setError("Name, phone, city and complete delivery address are required.");
       return;
     }
     if (items.length < 1 || items.some((item) => !item.productId || item.quantity < 1 || item.quantity > 10)) {
-      setError("Har item ke liye product select karein. Quantity 1 se 10 honi chahiye.");
+      setError("Select a product for every line. Quantity must be between 1 and 10.");
       return;
     }
     if (paymentMethod !== "cod" && !transactionId.trim()) {
-      setError("Digital payment ke liye transaction/reference number enter karein.");
+      setError("Enter the transaction or reference number for the digital payment.");
       return;
     }
 
     setBusy(true);
     try {
       const { data: auth, error: authError } = await supabase.auth.getUser();
-      if (authError || !auth.user) throw new Error("Session expire ho gaya. Dobara sign in karein.");
+      if (authError || !auth.user) throw new Error("Your session has expired. Please sign in again.");
       const { data, error: orderError } = await supabase.rpc("place_customer_order", {
         p_order: {
           customer_name: customerName.trim(),
@@ -85,7 +87,7 @@ export const ChatOrderForm: React.FC<Props> = ({ onClose, onOrderPlaced }) => {
           payment_method: paymentMethod,
           transaction_id: transactionId.trim() || null,
           referral_code: null,
-          notes: note.trim() || "Placed with RTS AI Fashion Assistant",
+          notes: note.trim() || "Placed with ARTS APPAREL AI Fashion Assistant",
           items: items.map((item) => ({
             product_id: item.productId,
             quantity: item.quantity,
@@ -95,11 +97,11 @@ export const ChatOrderForm: React.FC<Props> = ({ onClose, onOrderPlaced }) => {
         },
       });
       if (orderError) throw orderError;
-      if (!data?.order?.id) throw new Error("Database ne order confirmation return nahi ki.");
+      if (!data?.order?.id) throw new Error("The database did not return an order confirmation.");
       onOrderPlaced(data.order.order_number || data.order.id);
       navigate(`/order-confirmation/${data.order.id}`);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Order save nahi ho saka. Dobara try karein.");
+      setError(err instanceof Error ? err.message : "The order could not be saved. Please try again.");
     } finally {
       setBusy(false);
     }
@@ -108,16 +110,16 @@ export const ChatOrderForm: React.FC<Props> = ({ onClose, onOrderPlaced }) => {
   return (
     <div className="my-3 rounded-xl border border-[#E8B7BB] bg-white p-3 shadow-sm sm:p-4">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-sm font-bold text-[#222222]"><ShoppingBag size={17} className="text-[#E63946]" /> RTS Quick Order</div>
+        <div className="flex items-center gap-2 text-sm font-bold text-[#222222]"><ShoppingBag size={17} className="text-[#E63946]" /> ARTS APPAREL Quick Order</div>
         <button type="button" onClick={onClose} className="rounded-md px-2 py-1 text-xs text-[#666] hover:bg-gray-100">Close</button>
       </div>
       {!user ? (
         <div className="space-y-3 text-sm text-[#444]">
-          <p>Order ko aapke account aur order history ke saath save karne ke liye sign in zaroori hai.</p>
+          <p>Please sign in to save the order to your account and order history.</p>
           <Link to="/login" className="inline-flex rounded-lg bg-[#E63946] px-4 py-2.5 font-semibold text-white">Sign in to continue</Link>
         </div>
       ) : availableProducts.length === 0 ? (
-        <p className="text-sm text-[#666]">Abhi active stock wale products load nahi hue. Kuch dair baad dobara try karein.</p>
+        <p className="text-sm text-[#666]">No active products are currently available to order.</p>
       ) : (
         <form onSubmit={submit} className="space-y-3">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -136,8 +138,8 @@ export const ChatOrderForm: React.FC<Props> = ({ onClose, onOrderPlaced }) => {
                   </div>
                   <label className="block"><span className={labelClass}>Choose product</span>
                     <select className={inputClass} value={item.productId} onChange={(e) => chooseProduct(index, e.target.value)} required>
-                      <option value="">Select from RTS catalogue</option>
-                      {availableProducts.map((p: Product) => <option key={p.id} value={p.id}>{p.name_en} · PKR {Number(p.price).toLocaleString("en-PK")} · Stock {p.stock}</option>)}
+                      <option value="">Select from ARTS APPAREL catalogue</option>
+                      {availableProducts.map((p: Product) => <option key={p.id} value={p.id}>{p.name_en} · PKR {Number(p.price).toLocaleString("en-PK")} · In stock</option>)}
                     </select>
                   </label>
                   {product && (
@@ -171,9 +173,9 @@ export const ChatOrderForm: React.FC<Props> = ({ onClose, onOrderPlaced }) => {
             <label><span className={labelClass}>Payment method</span>
               <select className={inputClass} value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value as PaymentMethod)}>
                 <option value="cod">Cash on Delivery</option>
-                {siteSettings.jazzcash_number?.trim() && <option value="jazzcash">JazzCash</option>}
-                {siteSettings.easypaisa_number?.trim() && <option value="easypaisa">EasyPaisa</option>}
-                {siteSettings.bank_name?.trim() && siteSettings.bank_account_title?.trim() && siteSettings.bank_iban?.trim() && <option value="bank_transfer">Bank Transfer</option>}
+                {configuredPaymentMethods.includes("jazzcash") && <option value="jazzcash">JazzCash</option>}
+                {configuredPaymentMethods.includes("easypaisa") && <option value="easypaisa">EasyPaisa</option>}
+                {configuredPaymentMethods.includes("bank_transfer") && <option value="bank_transfer">Bank Transfer</option>}
               </select>
             </label>
           </div>
@@ -186,7 +188,7 @@ export const ChatOrderForm: React.FC<Props> = ({ onClose, onOrderPlaced }) => {
           {paymentMethod !== "cod" && <label className="block"><span className={labelClass}>Transaction / reference number</span><input className={inputClass} value={transactionId} onChange={(e) => setTransactionId(e.target.value)} required /></label>}
           <label className="block"><span className={labelClass}>Extra note (optional)</span><textarea className={inputClass} rows={2} value={note} onChange={(e) => setNote(e.target.value)} maxLength={1000} placeholder="Any delivery or outfit note..." /></label>
           {error && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-2.5 text-xs text-red-700">{error}</p>}
-          <p className="text-[11px] leading-relaxed text-[#777]">Order confirm karne se pehle product, size, colour aur address check karein. Final price, stock aur delivery charge database verify karega.</p>
+          <p className="text-[11px] leading-relaxed text-[#777]">Review the product, size, colour and address before confirming. The database verifies the final price, stock and delivery charge.</p>
           <button type="submit" disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#E63946] px-4 py-3 text-sm font-bold text-white hover:bg-[#C1121F] disabled:cursor-not-allowed disabled:opacity-60">
             {busy ? <><LoaderCircle size={17} className="animate-spin" /> Saving order...</> : "Confirm and place order"}
           </button>
