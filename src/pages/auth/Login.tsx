@@ -179,6 +179,7 @@ export const LoginPage: React.FC = () => {
             <input
               id="login-email"
               type="email"
+              autoComplete="username"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -197,10 +198,11 @@ export const LoginPage: React.FC = () => {
               <input
                 id="login-password"
                 type={showPassword ? "text" : "password"}
+                autoComplete="current-password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
+                placeholder="Enter your password"
                 className="w-full rounded-[6px] bg-[#FFFFFF] border border-[#E0E0E0] px-3.5 py-2.5 pr-10 text-sm text-[#1A1A1A] focus:border-2 focus:border-[#E63946] focus:outline-none"
               />
               <button
