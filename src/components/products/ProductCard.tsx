@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { ShoppingCart, Heart } from "lucide-react";
 import { motion } from "framer-motion";
@@ -7,6 +7,7 @@ import {
   calculateDiscountedPrice,
   formatPKR,
   getEffectiveDiscountPercent,
+  slugify,
 } from "../../lib/utils";
 import { useDataStore } from "../../store/dataStore";
 import { useCart } from "../../hooks/useCart";
@@ -18,7 +19,6 @@ import {
   getProductName,
 } from "../../lib/i18n";
 import { cardVariants } from "../../lib/animations";
-import { slugify } from "../../lib/utils";
 
 interface ProductCardProps {
   product: Product;
@@ -36,8 +36,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const toggleWishlist = useDataStore((s) => s.toggleWishlist);
   const { addItem } = useCart();
   const { ref, inView } = useInView();
-
-  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
 
   const t = CUSTOMER_TRANSLATIONS[language];
   const displayTitle = getProductName(product, language);
@@ -72,20 +70,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     toggleWishlist(product.id);
   };
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const rotateX = ((centerY - y) / centerY) * 4;
-    const rotateY = ((x - centerX) / centerX) * 4;
-    setTilt({ rotateX, rotateY });
-  };
-
-  const handleMouseLeave = () => {
-    setTilt({ rotateX: 0, rotateY: 0 });
-  };
 
   return (
     <motion.div
@@ -96,14 +80,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       whileInView="animate"
       whileHover="hover"
       viewport={{ once: true, amount: 0.15 }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        perspective: 1000,
-        rotateX: tilt.rotateX,
-        rotateY: tilt.rotateY,
-        transformStyle: "preserve-3d",
-      }}
+      style={{ perspective: 1000 }}
       className="h-full"
     >
       <Link
