@@ -224,8 +224,15 @@ const AnimatedRoutes: React.FC = () => {
     setMeta("og:description", page.description, "property");
     setMeta("og:type", "website", "property");
     setMeta("og:url", "https://artsapparelsdk.com" + location.pathname, "property");
-    setMeta("og:image", product?.images?.[0] || "https://artsapparelsdk.com/images/arts-apparel-complete-header.svg", "property");
-    setMeta("twitter:card", "summary_large_image");
+    if (product?.images?.[0]) {
+      setMeta("og:image", product.images[0], "property");
+      setMeta("twitter:image", product.images[0]);
+      setMeta("twitter:card", "summary_large_image");
+    } else {
+      document.head.querySelector('meta[property="og:image"]')?.remove();
+      document.head.querySelector('meta[name="twitter:image"]')?.remove();
+      setMeta("twitter:card", "summary");
+    }
     setMeta("twitter:title", document.title);
     setMeta("twitter:description", page.description);
     const privatePage = ["/admin", "/account", "/team", "/login", "/signup", "/forgot-password", "/reset-password", "/checkout", "/cart", "/order-confirmation", "/track"].some((prefix) => location.pathname === prefix || location.pathname.startsWith(prefix + "/"));
