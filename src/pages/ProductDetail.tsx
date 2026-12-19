@@ -28,6 +28,7 @@ import {
   getProductName,
 } from "../lib/i18n";
 import { pageVariants, buttonHover, buttonTap } from "../lib/animations";
+import { STORE_POLICIES } from "../lib/storePolicies";
 
 export const ProductDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -407,11 +408,11 @@ export const ProductDetail: React.FC = () => {
                 <div className="space-y-1.5">
                   <p className="flex items-center gap-2">
                     <Truck size={16} className="text-[#E63946] shrink-0" />
-                    <span>Delivery charges are calculated for your selected city and shown at checkout.</span>
+                    <span>{STORE_POLICIES.delivery.customerMessage}</span>
                   </p>
                   <p className="flex items-center gap-2">
                     <RotateCcw size={16} className="text-[#E63946] shrink-0" />
-                    <span>Exchange requests are reviewed under the published Returns &amp; Exchanges Policy and depend on stock availability.</span>
+                    <span>{STORE_POLICIES.returns.exchangeAvailability}</span>
                   </p>
                 </div>
               )}
