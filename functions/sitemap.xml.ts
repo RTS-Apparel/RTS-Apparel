@@ -17,6 +17,7 @@ export const onRequest: PagesFunction<Env> = async ({ env }) => {
   };
 
   add("/", "1.0", "daily");
+  add("/products/all", "0.9", "daily");
   add("/about", "0.5", "monthly");
   add("/contact", "0.6", "monthly");
   add("/privacy", "0.2", "yearly");
@@ -28,17 +29,16 @@ export const onRequest: PagesFunction<Env> = async ({ env }) => {
   if (baseUrl && apiKey) {
     const headers = { apikey: apiKey, Authorization: `Bearer ${apiKey}` };
     try {
-      const [productsResponse, categoriesResponse] = await Promise.all([
-        fetch(new URL("/rest/v1/products?select=id,updated_at&is_active=eq.true", baseUrl), { headers }),
-        fetch(new URL("/rest/v1/categories?select=slug,updated_at&is_active=eq.true", baseUrl), { headers }),
-      ]);
+      const productsResponse = await fetch(new URL("/rest/v1/products?select=name_en,updated_at,categories(slug)&is_active=eq.true", baseUrl), { headers });
       if (productsResponse.ok) {
-        const products = await productsResponse.json() as Array<{ id: string; updated_at?: string }>;
-        for (const product of products) add(`/product/${encodeURIComponent(product.id)}`, "0.8", "weekly", product.updated_at);
-      }
-      if (categoriesResponse.ok) {
-        const categories = await categoriesResponse.json() as Array<{ slug: string; updated_at?: string }>;
-        for (const category of categories) add(`/category/${encodeURIComponent(category.slug)}`, "0.7", "weekly", category.updated_at);
+        const products = await productsResponse.json() as Array<{ name_en: string; updated_at?: string; categories?: { slug?: string } | null }>;
+        const categorySlugs = new Set<string>();
+        for (const product of products) {
+          const productSlug = (product.name_en || "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+          if (productSlug) add("/product/" + encodeURIComponent(productSlug), "0.8", "weekly", product.updated_at);
+          if (product.categories?.slug) categorySlugs.add(product.categories.slug);
+        }
+        for (const slug of categorySlugs) add("/category/" + encodeURIComponent(slug), "0.7", "weekly");
       }
     } catch (error) {
       console.error("Dynamic sitemap catalogue lookup failed:", error);
