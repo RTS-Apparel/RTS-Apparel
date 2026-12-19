@@ -13,7 +13,7 @@ import {
 import { useDataStore } from "../../store/dataStore";
 import { CUSTOMER_TRANSLATIONS, getCategoryName } from "../../lib/i18n";
 import { BrandLogo } from "../common/BrandLogo";
-import { STORE_POLICIES } from "../../lib/storePolicies";
+import { STORE_POLICIES, getConfiguredPaymentMethods } from "../../lib/storePolicies";
 
 export const Footer: React.FC = () => {
   const categories = useDataStore((s) => s.categories);
@@ -22,6 +22,8 @@ export const Footer: React.FC = () => {
   const language = useDataStore((s) => s.language);
   const t = CUSTOMER_TRANSLATIONS[language];
   const visibleCategories = categories.filter((category) => category.is_active && products.some((product) => product.is_active && (product.category_id === category.id || product.category_slug === category.slug)));
+  const paymentLabels: Record<string, string> = { cod: "Cash on Delivery", jazzcash: "JazzCash", easypaisa: "EasyPaisa", bank_transfer: "Bank Transfer" };
+  const configuredPaymentLabel = getConfiguredPaymentMethods(siteSettings).map((method) => paymentLabels[method]).join(" · ");
 
   const shopAddress =
     siteSettings.physical_address?.trim() ||
@@ -41,9 +43,9 @@ export const Footer: React.FC = () => {
             </div>
             <div>
               <h4 className="font-serif-display text-[#FFFFFF] text-base font-semibold">
-                {t.trustPayments}
+                {configuredPaymentLabel}
               </h4>
-              <p className="text-xs text-[#CCCCCC]">{t.codSub}</p>
+              <p className="text-xs text-[#CCCCCC]">{STORE_POLICIES.payments.digitalMethodsMessage}</p>
             </div>
           </div>
 
