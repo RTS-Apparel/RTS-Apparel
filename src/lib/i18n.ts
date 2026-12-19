@@ -510,12 +510,12 @@ export function getBannerSubtitle(
   if (lang === "ur")
     return (
       ban.subtitle_ur ||
-      "ہاتھ سے تیار کردہ خالص کرنڈی کرتہ شلوار، مصری کاٹن شرٹس اور سوئیڈ جیکٹس۔"
+      "موجودہ کیٹلاگ میں دستیاب ملبوسات دیکھیں۔"
     );
   if (lang === "roman_ur")
     return (
       ban.subtitle_roman_ur ||
-      "Hand-loomed Karandi Kurtas, Egyptian cotton shirts aur lambskin suede jackets."
+      "Hamare ARTS APPAREL catalogue mein mojood products dekhein."
     );
-  return ban.subtitle_en || "";
+  return ban.subtitle_en || "Explore the clothing currently available in the ARTS APPAREL catalogue.";
 }
