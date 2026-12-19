@@ -91,7 +91,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <div className="relative aspect-[4/5] sm:aspect-auto sm:h-[220px] overflow-hidden bg-[#1A1A1A]">
           {inView ? (
             <OptimizedImage
-              src={`${product.images[0]}?w=400&q=70&fm=webp&fit=crop`}
+              src={product.images[0]}
               alt={product.name_en || displayTitle}
               priority={false}
               style={{ height: "100%" }}
