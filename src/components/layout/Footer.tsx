@@ -114,6 +114,7 @@ export const Footer: React.FC = () => {
             {t.collections}
           </h4>
           <ul className="space-y-2.5 text-xs">
+            <li><Link to="/products/all" className="text-[#CCCCCC] hover:text-[#E63946] transition-colors">Browse All Products</Link></li>
             {visibleCategories.map((cat) => (
               <li key={cat.id}>
                 <Link
