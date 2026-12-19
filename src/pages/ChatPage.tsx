@@ -19,7 +19,7 @@ const formattedTime = () => new Date().toLocaleTimeString([], { hour: "2-digit",
 
 export const ChatPage: React.FC = () => {
   const navigate = useNavigate();
-  const language = useDataStore((state) => state.language);
+  
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [selectedPhoto, setSelectedPhoto] = useState<SelectedPhoto | null>(null);
@@ -74,7 +74,7 @@ export const ChatPage: React.FC = () => {
     setInput("");
     setIsLoading(true);
     try {
-      const response = await aiChat(content, history.slice(0, -1), language, photo);
+      const response = await aiChat(content, history.slice(0, -1), "en", photo);
       setMessages((prev) => [...prev, { id: `ai-${Date.now()}`, role: "assistant", content: response.reply || "Maazrat, abhi jawab nahi mil saka. Dobara koshish karein.", timestamp: formattedTime() }]);
     } catch {
       setMessages((prev) => [...prev, { id: `ai-error-${Date.now()}`, role: "assistant", content: "Maazrat Bhai, connection mein masla aa gaya. Thori dair baad dobara koshish karein.", timestamp: formattedTime() }]);
@@ -92,7 +92,7 @@ export const ChatPage: React.FC = () => {
             <button type="button" onClick={() => navigate("/")} aria-label="Back to website" className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-white/10 active:bg-white/15"><ArrowLeft size={23} /></button>
             <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E63946]"><Bot size={22} /></div>
             <div className="min-w-0">
-              <h1 className="text-sm font-bold tracking-wide sm:text-base"><span className="text-white">ARTS</span><span className="text-[#E63946]"> APPAREL</span> AI Stylist</h1>
+              <h2 className="text-sm font-bold tracking-wide sm:text-base"><span className="text-white">ARTS</span><span className="text-[#E63946]"> APPAREL</span> AI Stylist</h2>
               <p className="flex items-center gap-1.5 text-[11px] text-[#B8B8B8]"><span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" /> Fashion advice · Shopping · Orders</p>
             </div>
             <button type="button" onClick={() => navigate("/")} className="ml-auto rounded-lg border border-white/20 px-3 py-2 text-xs text-[#E8E8E8] hover:text-white sm:text-sm">Website</button>
