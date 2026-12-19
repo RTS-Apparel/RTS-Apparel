@@ -89,7 +89,7 @@ export function generateReferralCode(
     suffixDigits && /^\d{3}$/.test(suffixDigits)
       ? suffixDigits
       : String(Math.floor(100 + Math.random() * 900));
-  return `RTS-${prefix}${digits}`;
+  return `ARTS-${prefix}${digits}`;
 }
 
 export function formatOrderNumber(
@@ -97,7 +97,7 @@ export function formatOrderNumber(
   year = new Date().getFullYear()
 ): string {
   const padded = String(Math.max(1, Math.floor(sequenceNumber))).padStart(4, "0");
-  return `RTS-${year}-${padded}`;
+  return `ARTS-${year}-${padded}`;
 }
 
 export function isUrduText(text: string): boolean {
