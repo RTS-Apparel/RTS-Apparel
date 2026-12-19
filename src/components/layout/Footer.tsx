@@ -16,13 +16,15 @@ import { BrandLogo } from "../common/BrandLogo";
 
 export const Footer: React.FC = () => {
   const categories = useDataStore((s) => s.categories);
+  const products = useDataStore((s) => s.products);
   const siteSettings = useDataStore((s) => s.siteSettings);
   const language = useDataStore((s) => s.language);
   const t = CUSTOMER_TRANSLATIONS[language];
+  const visibleCategories = categories.filter((category) => category.is_active && products.some((product) => product.is_active && (product.category_id === category.id || product.category_slug === category.slug)));
 
   const shopAddress =
     siteSettings.physical_address?.trim() ||
-    "Club Road Near New Cafe Sajawal Sadiqabad, Sadiqabad Pakistan";
+    "Club Road, near New Cafe Sajawal, Sadiqabad, Pakistan";
   const shopPhone = siteSettings.whatsapp_number?.trim() || "03058165623";
   const facebookUrl = siteSettings.facebook_url?.trim() || "https://www.facebook.com/share/1E3Yv7ro6S/";
   const tiktokUrl = siteSettings.tiktok_url?.trim() || "https://www.tiktok.com/@artsapparel3?_r=1&_t=ZS-9AzeKQChL6N";
@@ -52,7 +54,7 @@ export const Footer: React.FC = () => {
               <h4 className="font-serif-display text-[#FFFFFF] text-base font-semibold">
                 {t.trustDelivery}
               </h4>
-              <p className="text-xs text-[#CCCCCC]">{t.freeDelivery}</p>
+              <p className="text-xs text-[#CCCCCC]">Delivery charges shown at checkout</p>
             </div>
           </div>
 
@@ -64,7 +66,7 @@ export const Footer: React.FC = () => {
               <h4 className="font-serif-display text-[#FFFFFF] text-base font-semibold">
                 {t.trustExchange}
               </h4>
-              <p className="text-xs text-[#CCCCCC]">{t.heroPriceCaption}</p>
+              <p className="text-xs text-[#CCCCCC]">Exchange requests are subject to the published policy</p>
             </div>
           </div>
         </div>
@@ -109,7 +111,7 @@ export const Footer: React.FC = () => {
             {t.collections}
           </h4>
           <ul className="space-y-2.5 text-xs">
-            {categories.map((cat) => (
+            {visibleCategories.map((cat) => (
               <li key={cat.id}>
                 <Link
                   to={`/category/${cat.slug}`}
