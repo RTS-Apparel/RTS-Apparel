@@ -2,7 +2,7 @@ name: RTS application checks
 
 on:
   push:
-    branches: [main]
+    branches: [main, qa/fixes-dec-2026]
   pull_request:
     branches: [main]
 

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { ShoppingCart, Heart } from "lucide-react";
 import { motion } from "framer-motion";
@@ -7,6 +7,7 @@ import {
   calculateDiscountedPrice,
   formatPKR,
   getEffectiveDiscountPercent,
+  slugify,
 } from "../../lib/utils";
 import { useDataStore } from "../../store/dataStore";
 import { useCart } from "../../hooks/useCart";
@@ -35,8 +36,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const toggleWishlist = useDataStore((s) => s.toggleWishlist);
   const { addItem } = useCart();
   const { ref, inView } = useInView();
-
-  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
 
   const t = CUSTOMER_TRANSLATIONS[language];
   const displayTitle = getProductName(product, language);
@@ -71,20 +70,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     toggleWishlist(product.id);
   };
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const rotateX = ((centerY - y) / centerY) * 4;
-    const rotateY = ((x - centerX) / centerX) * 4;
-    setTilt({ rotateX, rotateY });
-  };
-
-  const handleMouseLeave = () => {
-    setTilt({ rotateX: 0, rotateY: 0 });
-  };
 
   return (
     <motion.div
@@ -95,25 +80,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       whileInView="animate"
       whileHover="hover"
       viewport={{ once: true, amount: 0.15 }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        perspective: 1000,
-        rotateX: tilt.rotateX,
-        rotateY: tilt.rotateY,
-        transformStyle: "preserve-3d",
-      }}
+      style={{ perspective: 1000 }}
       className="h-full"
     >
       <Link
-        to={`/product/${product.id}`}
+        to={`/product/${slugify(product.name_en)}`}
         className="group h-full rounded-xl bg-[#FFFFFF] border border-[#E0E0E0] hover:border-[#E63946] transition-all duration-300 flex flex-col overflow-hidden shadow-xs hover:shadow-md"
       >
         {/* Product image area using OptimizedImage and useInView */}
         <div className="relative aspect-[4/5] sm:aspect-auto sm:h-[220px] overflow-hidden bg-[#1A1A1A]">
           {inView ? (
             <OptimizedImage
-              src={`${product.images[0]}?w=400&q=70&fm=webp&fit=crop`}
+              src={product.images[0]}
               alt={product.name_en || displayTitle}
               priority={false}
               style={{ height: "100%" }}
@@ -170,18 +148,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </div>
 
           <div className="space-y-3">
-            <div className="pt-2 border-t border-[#E0E0E0] flex items-baseline justify-between gap-2">
-              <div className="flex items-baseline gap-2 font-mono tabular-nums">
+            <div className="pt-2 border-t border-[#E0E0E0] flex flex-col gap-2">
+              <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1 font-mono tabular-nums">
                 <span className="text-xs sm:text-sm font-bold text-[#E63946] whitespace-nowrap">
                   {formatPKR(finalPrice)}
                 </span>
                 {discountPercent > 0 && (
-                  <span className="text-xs text-[#999999] line-through">
+                  <span className="whitespace-nowrap text-xs text-[#999999] line-through">
                     {formatPKR(product.price)}
                   </span>
                 )}
               </div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#666666] truncate">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#666666] leading-relaxed break-words">
                 {product.sizes.join(" · ")}
               </span>
             </div>

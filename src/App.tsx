@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
+import React, { useEffect, useRef, useState } from "react";
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigationType } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import Navbar from "./components/layout/Navbar";
 import StorefrontSidebar from "./components/layout/StorefrontSidebar";
@@ -7,12 +7,12 @@ import Footer from "./components/layout/Footer";
 import { CartDrawer } from "./components/cart/CartDrawer";
 import { ToastContainer } from "./components/common/Toast";
 import { CustomCursor } from "./components/common/CustomCursor";
-import { PageLoader } from "./components/common/PageLoader";
 import { ProtectedRoute } from "./components/common/ProtectedRoute";
 import { pageVariants } from "./lib/animations";
 import { useAuthStore } from "./store/authStore";
 import { useDataStore } from "./store/dataStore";
 import { useProducts } from "./hooks/useProducts";
+import { slugify } from "./lib/utils";
 import { supabase, isSupabaseConfigured } from "./lib/supabase";
 import type { Order, OrderItem, User, Commission as CommissionRecord, WithdrawalRequest } from "./types";
 
@@ -122,13 +122,136 @@ const StorefrontLayout: React.FC<{ children: React.ReactNode }> = ({
 
 const AnimatedRoutes: React.FC = () => {
   const location = useLocation();
+  const navigationType = useNavigationType();
+  const catalogueProducts = useDataStore((state) => state.products);
+  const catalogueCategories = useDataStore((state) => state.categories);
+  const scrollPositions = useRef<Record<string, number>>({});
+
+  useEffect(() => {
+    const locationKey = location.key;
+    if (location.hash) {
+      requestAnimationFrame(() => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView());
+    } else if (navigationType === "POP") {
+      requestAnimationFrame(() => window.scrollTo({ top: scrollPositions.current[locationKey] || 0, left: 0, behavior: "auto" }));
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    }
+    return () => {
+      scrollPositions.current[locationKey] = window.scrollY;
+    };
+  }, [location.key, location.hash, navigationType]);
+
+  useEffect(() => {
+    const state = useDataStore.getState();
+    const segments = location.pathname.split("/").filter(Boolean);
+    const category = segments[0] === "category" ? state.categories.find((item) => item.slug === segments[1]) : undefined;
+    const product = segments[0] === "product" ? state.products.find((item) => item.id === segments[1] || slugify(item.name_en) === segments[1]) : undefined;
+    const staticPages: Record<string, { title: string; description: string }> = {
+      "/": { title: "Men's Fashion in Pakistan", description: "Shop the current ARTS APPAREL men's clothing catalogue." },
+      "/products/all": { title: location.search.includes("featured=true") ? "Featured Products" : "All Products", description: "Browse currently available ARTS APPAREL products." },
+      "/search": { title: "Search Products", description: "Search the ARTS APPAREL product catalogue." },
+      "/about": { title: "About ARTS APPAREL", description: "Learn about ARTS APPAREL, based in Sadiqabad, Pakistan." },
+      "/contact": { title: "Contact ARTS APPAREL", description: "Contact ARTS APPAREL customer support." },
+      "/track": { title: "Track Your Order", description: "Check your ARTS APPAREL order using your order number and registered phone." },
+      "/cart": { title: "Shopping Cart", description: "Review the products in your ARTS APPAREL shopping cart." },
+      "/checkout": { title: "Checkout", description: "Confirm your delivery details and payment method." },
+      "/privacy": { title: "Privacy Policy", description: "Read the ARTS APPAREL privacy policy." },
+      "/terms": { title: "Terms & Conditions", description: "Read the ARTS APPAREL store terms and conditions." },
+      "/returns": { title: "Returns & Exchanges", description: "Read the ARTS APPAREL return and exchange policy." },
+      "/login": { title: "Sign In", description: "Sign in to your ARTS APPAREL account." },
+      "/signup": { title: "Create an Account", description: "Create your ARTS APPAREL customer account." },
+      "/assistant": { title: "AI Fashion Assistant", description: "Get product and outfit styling help from ARTS APPAREL." },
+      "/join-arts-team": { title: "Join the ARTS APPAREL Team", description: "Apply to become an ARTS APPAREL agent partner." },
+      "/forgot-password": { title: "Forgot Password", description: "Request a secure password reset link for your ARTS APPAREL account." },
+      "/reset-password": { title: "Reset Password", description: "Set a new password for your ARTS APPAREL account." },
+      "/pending-approval": { title: "Account Pending Approval", description: "Check the status of your ARTS APPAREL agent application." },
+      "/account": { title: "My Account", description: "Manage your ARTS APPAREL customer account." },
+      "/account/orders": { title: "My Orders", description: "View your ARTS APPAREL order history." },
+      "/account/profile": { title: "My Profile", description: "Manage your ARTS APPAREL profile details." },
+      "/account/addresses": { title: "Saved Addresses", description: "Manage your saved delivery addresses." },
+      "/account/wishlist": { title: "My Wishlist", description: "View products saved to your ARTS APPAREL wishlist." },
+      "/team/login": { title: "Agent Sign In", description: "Sign in to the ARTS APPAREL agent portal." },
+      "/team": { title: "Agent Dashboard", description: "Manage your ARTS APPAREL agent account." },
+      "/team/referrals": { title: "Agent Referrals", description: "Review your assigned ARTS APPAREL referrals." },
+      "/team/commission": { title: "Agent Commission", description: "Review your ARTS APPAREL commission records." },
+      "/team/withdrawal": { title: "Agent Withdrawals", description: "Review your ARTS APPAREL withdrawal requests." },
+      "/team/profile": { title: "Agent Profile", description: "Manage your ARTS APPAREL agent profile." },
+      "/admin/login": { title: "Admin Sign In", description: "Sign in to the ARTS APPAREL administration portal." },
+      "/admin": { title: "Store Administration", description: "Manage the ARTS APPAREL online store." },
+      "/admin/dashboard": { title: "Admin Dashboard", description: "Store overview and management tools." },
+      "/admin/products": { title: "Manage Products", description: "Manage the ARTS APPAREL product catalogue." },
+      "/admin/products/new": { title: "Add Product", description: "Add a product to the ARTS APPAREL catalogue." },
+      "/admin/categories": { title: "Manage Categories", description: "Manage ARTS APPAREL product categories." },
+      "/admin/orders": { title: "Manage Orders", description: "Review and manage customer orders." },
+      "/admin/customers": { title: "Manage Customers", description: "Manage ARTS APPAREL customer accounts." },
+      "/admin/discounts": { title: "Manage Discounts", description: "Manage product and category discounts." },
+      "/admin/team": { title: "Manage Agents", description: "Review ARTS APPAREL agent applications and accounts." },
+      "/admin/commissions": { title: "Manage Commissions", description: "Review agent commission records." },
+      "/admin/withdrawals": { title: "Manage Withdrawals", description: "Review agent payout requests." },
+      "/admin/delivery": { title: "Delivery Settings", description: "Manage delivery city rates." },
+      "/admin/banners": { title: "Manage Banners", description: "Manage ARTS APPAREL storefront banners." },
+      "/admin/reports": { title: "Store Reports", description: "Review ARTS APPAREL store reports." },
+      "/admin/settings": { title: "Store Settings", description: "Manage ARTS APPAREL store settings." },
+      "*": { title: "Page Not Found", description: "The requested ARTS APPAREL page could not be found." },
+    };
+    const dynamicPage = segments[0] === "order-confirmation"
+      ? { title: "Order Confirmation", description: "Review your ARTS APPAREL order confirmation." }
+      : segments[0] === "account" && segments[1] === "orders" && segments[2]
+      ? { title: "Order Details", description: "Review your ARTS APPAREL order details." }
+      : segments[0] === "admin" && segments[1] === "orders" && segments[2]
+      ? { title: "Admin Order Details", description: "Review and manage this ARTS APPAREL order." }
+      : segments[0] === "admin" && segments[1] === "products" && segments[2] && segments[2] !== "new"
+      ? { title: "Edit Product", description: "Edit an ARTS APPAREL catalogue product." }
+      : undefined;
+    const page = product
+      ? { title: product.name_en + " | ARTS APPAREL", description: product.name_en + " in " + (product.colors || []).join(", ") + ". Available sizes: " + (product.sizes || []).join(", ") + "." }
+      : category
+      ? { title: category.name_en + " | ARTS APPAREL", description: "Browse available " + category.name_en + " in the ARTS APPAREL catalogue." }
+      : dynamicPage || staticPages[location.pathname] || staticPages["*"];
+    document.title = page.title + (page.title.includes("ARTS APPAREL") ? "" : " | ARTS APPAREL");
+    const setMeta = (key: string, value: string, attribute: "name" | "property" = "name") => {
+      const selector = 'meta[' + attribute + '="' + key + '"]';
+      let element = document.head.querySelector<HTMLMetaElement>(selector);
+      if (!element) {
+        element = document.createElement("meta");
+        element.setAttribute(attribute, key);
+        document.head.appendChild(element);
+      }
+      element.content = value;
+    };
+    setMeta("description", page.description);
+    setMeta("og:title", document.title, "property");
+    setMeta("og:description", page.description, "property");
+    setMeta("og:type", "website", "property");
+    setMeta("og:url", "https://artsapparelsdk.com" + location.pathname, "property");
+    if (product?.images?.[0]) {
+      setMeta("og:image", product.images[0], "property");
+      setMeta("twitter:image", product.images[0]);
+      setMeta("twitter:card", "summary_large_image");
+    } else {
+      document.head.querySelector('meta[property="og:image"]')?.remove();
+      document.head.querySelector('meta[name="twitter:image"]')?.remove();
+      setMeta("twitter:card", "summary");
+    }
+    setMeta("twitter:title", document.title);
+    setMeta("twitter:description", page.description);
+    const privatePage = ["/admin", "/account", "/team", "/login", "/signup", "/forgot-password", "/reset-password", "/checkout", "/cart", "/order-confirmation", "/track"].some((prefix) => location.pathname === prefix || location.pathname.startsWith(prefix + "/"));
+    setMeta("robots", privatePage ? "noindex,nofollow" : "index,follow");
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+    canonical.href = "https://artsapparelsdk.com" + location.pathname + (location.pathname === "/products/all" && location.search.includes("featured=true") ? "?featured=true" : "");
+  }, [location.pathname, location.search, catalogueProducts, catalogueCategories]);
 
   return (
     <AnimatePresence mode="wait">
       <React.Suspense
         fallback={
-          <div className="min-h-[45vh] grid place-items-center text-xs font-semibold tracking-widest text-[#666666]">
-            LOADING ARTS APPAREL...
+          <div className="min-h-[12vh] grid place-items-center text-xs font-semibold tracking-widest text-[#666666]">
+            Loading page…
           </div>
         }
       >
@@ -217,6 +340,7 @@ const AnimatedRoutes: React.FC = () => {
             </StorefrontLayout>
           }
         />
+        <Route path="/products/all" element={<StorefrontLayout><PageMotion><Search /></PageMotion></StorefrontLayout>} />
         <Route
           path="/search"
           element={
@@ -836,7 +960,6 @@ export function App() {
 
   return (
     <BrowserRouter>
-      <PageLoader />
       <CustomCursor />
       <AnimatedRoutes />
     </BrowserRouter>

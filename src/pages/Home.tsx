@@ -21,6 +21,7 @@ import {
   getBannerTitle,
   getCategoryName,
 } from "../lib/i18n";
+import { STORE_POLICIES } from "../lib/storePolicies";
 import {
   categoryFlipVariants,
   buttonHover,
@@ -39,7 +40,16 @@ export const HomePage: React.FC = () => {
   const language = useDataStore((s) => s.language);
   const t = CUSTOMER_TRANSLATIONS[language];
 
-  const slides = activeBanners;
+  const visibleCategories = categories.filter((category) =>
+    activeProducts.some((product) => product.category_id === category.id || product.category_slug === category.slug)
+  );
+  const slides = activeBanners.filter((banner) => {
+    const title = (banner.title_en || banner.title || "").toLowerCase();
+    return Boolean(banner.image_url) && activeProducts.some((product) => {
+      const category = categories.find((item) => item.id === product.category_id);
+      return Boolean(category && (title.includes(category.name_en.toLowerCase()) || title.includes(category.slug.replace(/-/g, " "))));
+    });
+  });
 
   const [currentSlide, setCurrentSlide] = useState(0);
 
@@ -60,7 +70,19 @@ export const HomePage: React.FC = () => {
   const heroCta = heroBanner?.cta_text || t.shopNow;
   const heroWords = heroTitle.split(/\s+/);
 
-  const displaySale = saleProducts;
+  const featuredIds = new Set(featuredProducts.map((product) => product.id));
+  const remainingArrivals = newArrivals.length > 0
+    ? newArrivals.filter((product) => !featuredIds.has(product.id))
+    : featuredProducts.length === 0 && saleProducts.length === 0
+    ? activeProducts
+    : [];
+  const displayedIds = new Set([...featuredProducts, ...remainingArrivals].map((product) => product.id));
+  const displaySale = saleProducts.filter((product) => !displayedIds.has(product.id));
+  const heroCategory = heroBanner ? categories.find((category) => activeProducts.some((product) =>
+    (product.category_id === category.id || product.category_slug === category.slug) &&
+    (heroBanner.title_en || heroBanner.title || "").toLowerCase().includes(category.name_en.toLowerCase())
+  )) : undefined;
+  const heroHref = heroBanner?.link_url || (heroCategory ? "/category/" + heroCategory.slug : "/products/all");
 
   return (
     <div className="space-y-10 sm:space-y-16 pb-10 sm:pb-12 bg-[#FFFFFF]">
@@ -145,7 +167,7 @@ export const HomePage: React.FC = () => {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <motion.div whileHover={buttonHover} whileTap={buttonTap}>
                   <Link
-                    to={heroBanner?.link_url || "/category/shirts"}
+                    to={heroHref}
                     className="btn-primary-futuristic group relative px-5 py-2.5 md:px-7 md:py-3.5 rounded-[6px] bg-[#E63946] text-[#FFFFFF] font-semibold text-xs uppercase tracking-[0.18em] hover:bg-[#C1121F] transition-all inline-flex items-center gap-2.5"
                   >
                     <span>{heroCta}</span>
@@ -217,14 +239,14 @@ export const HomePage: React.FC = () => {
             delay: 0,
           },
           {
-            title: "Delivery in 3–5 Working Days",
-            description: "Reliable delivery across Pakistan",
+            title: "City-Based Delivery Charges",
+            description: STORE_POLICIES.delivery.customerMessage,
             Icon: Truck,
             delay: 0.1,
           },
           {
-            title: "100% Original Products",
-            description: "Authentic quality you can trust",
+            title: "Product Details & Availability",
+            description: "See listed colours, sizes and live stock availability on each product page.",
             Icon: ShieldCheck,
             delay: 0.2,
           },
@@ -261,8 +283,8 @@ export const HomePage: React.FC = () => {
         ))}
       </section>
 
-      {/* Categories Showcase — 5 categories (Shirts, Trousers, Kurta Shalwar, Hoodies, Jackets), each with product count badge */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-8">
+      {/* Only categories with active products are shown */}
+      {visibleCategories.length > 0 && <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-8">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -279,7 +301,7 @@ export const HomePage: React.FC = () => {
             </h2>
           </div>
           <Link
-            to="/search"
+            to="/products/all"
             className="text-xs font-semibold text-[#E63946] hover:underline"
           >
             {t.browseAllGarments}
@@ -290,12 +312,15 @@ export const HomePage: React.FC = () => {
           className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5 lg:gap-6"
           style={{ perspective: 1000 }}
         >
-          {categories.map((cat, idx) => {
+          {visibleCategories.map((cat, idx) => {
             const count = activeProducts.filter(
               (p) =>
                 p.category_id === cat.id || p.category_slug === cat.slug
             ).length;
             const catName = getCategoryName(cat, language);
+            const categoryImage = cat.image_url || activeProducts.find((product) =>
+              product.category_id === cat.id || product.category_slug === cat.slug
+            )?.images?.[0];
             return (
               <motion.div
                 key={cat.id}
@@ -312,13 +337,13 @@ export const HomePage: React.FC = () => {
                 >
                   <div className="relative z-10 flex items-start justify-between gap-2">
                     <div className="flex min-w-0 items-center gap-3">
-                      <CategoryIcon name={catName} slug={cat.slug} size="lg" imageUrl={cat.image_url} iconKey={cat.icon_key} />
+                      <CategoryIcon name={catName} slug={cat.slug} size="lg" imageUrl={categoryImage} iconKey={cat.icon_key} />
                       <div>
                       <h3 className="font-serif-display text-lg font-bold text-[#FFFFFF] group-hover:-translate-y-0.5 transition-all duration-300">
                         {catName}
                       </h3>
                       <p className="text-xs text-[#CCCCCC] mt-1 font-mono">
-                        {count} {t.itemsCount}
+                        {count} {count === 1 ? "item" : t.itemsCount}
                       </p>
                       </div>
                     </div>
@@ -332,10 +357,10 @@ export const HomePage: React.FC = () => {
             );
           })}
         </div>
-      </section>
+      </section>}
 
       {/* Featured Collection (demoProducts where is_featured=true) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-8">
+      {featuredProducts.length > 0 && <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-8">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -352,7 +377,7 @@ export const HomePage: React.FC = () => {
             </h2>
           </div>
           <Link
-            to="/search"
+            to="/products/all?featured=true"
             className="text-xs font-semibold text-[#E63946] hover:underline"
           >
             {t.exploreFullCatalog}
@@ -363,10 +388,10 @@ export const HomePage: React.FC = () => {
           products={featuredProducts.slice(0, 8)}
           categories={categories}
         />
-      </section>
+      </section>}
 
       {/* New Arrivals (demoProducts sorted by created_at desc) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-8">
+      {remainingArrivals.length > 0 && <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-8">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -385,10 +410,10 @@ export const HomePage: React.FC = () => {
         </motion.div>
 
         <ProductGrid
-          products={newArrivals.slice(0, 8)}
+          products={remainingArrivals.slice(0, 8)}
           categories={categories}
         />
-      </section>
+      </section>}
 
       {/* Sale Section (demoProducts where discount_percent > 0) */}
       {displaySale.length > 0 && (

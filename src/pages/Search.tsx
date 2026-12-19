@@ -15,6 +15,7 @@ import { PageHeading } from "../components/layout/PageHeading";
 export const SearchPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialQuery = searchParams.get("q") || "";
+  const featuredOnly = searchParams.get("featured") === "true";
   const [query, setQuery] = useState(initialQuery);
   const [keywords, setKeywords] = useState<string[]>([]);
   const [aiUsed, setAiUsed] = useState(true);
@@ -58,6 +59,7 @@ export const SearchPage: React.FC = () => {
   };
 
   const matchedProducts = activeProducts.filter((prod) => {
+    if (featuredOnly && !prod.is_featured) return false;
     if (!query.trim() && keywords.length === 0) return true;
 
     const qLower = query.trim().toLowerCase();
@@ -101,8 +103,8 @@ export const SearchPage: React.FC = () => {
       className="max-w-7xl mx-auto px-4 md:px-8 py-10 space-y-8"
     >
       <PageHeading
-        title={t.smartSearch}
-        subtitle={t.searchPlaceholder}
+        title={featuredOnly ? "Featured Products" : query.trim() ? `Search results for “${query.trim()}”` : "All Products"}
+        subtitle={featuredOnly ? "Explore products selected by ARTS APPAREL." : t.searchPlaceholder}
         breadcrumbs={[
           { label: t.home, href: "/" },
           { label: t.smartSearch },
@@ -133,7 +135,7 @@ export const SearchPage: React.FC = () => {
 
         {keywords.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 text-xs text-[#666666]">
-            <span className="font-medium text-[#1A1A1A]">{aiUsed ? "AI Search Keywords:" : "Basic Search Keywords:"}</span>
+            <span className="font-medium text-[#1A1A1A]">{aiUsed ? "Related terms:" : "Search terms:"}</span>
             {keywords.map((kw, i) => (
               <React.Fragment key={kw}>
                 <span className="font-mono font-semibold text-[#E63946]">
@@ -157,7 +159,7 @@ export const SearchPage: React.FC = () => {
           products={matchedProducts}
           categories={categories}
           emptyIcon={<SearchX size={64} />}
-          emptyMessage="Bhai koi product nahi mila! Koi aur search karo 😊"
+          emptyMessage={featuredOnly ? "There are no featured products available yet." : query.trim() ? "No products match your search." : "No products are available yet."}
         />
       )}
     </motion.div>

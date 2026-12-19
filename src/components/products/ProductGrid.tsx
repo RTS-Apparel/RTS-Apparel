@@ -13,7 +13,7 @@ interface ProductGridProps {
 export const ProductGrid: React.FC<ProductGridProps> = ({
   products,
   categories,
-  emptyMessage = "No garments match your current filter selection.",
+  emptyMessage = "No products are available here yet.",
   emptyIcon,
 }) => {
   if (products.length === 0) {

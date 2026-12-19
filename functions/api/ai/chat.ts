@@ -30,24 +30,23 @@ Only discuss the signed-in customer's own orders included in the context. Never 
 Brand: ARTS APPAREL, men's fashion store in Pakistan.
 Store address: Club Road Near New Cafe Sajawal, Sadiqabad, Pakistan.
 WhatsApp: 03058165623.
-Delivery estimate: 3–5 working days in major cities; 5–7 working days in other areas (estimates only).
+Delivery charges are calculated by delivery city and shown at checkout. Do not invent a delivery-time estimate; tell customers timing is confirmed after order placement.
 Returns: within 7 days for unworn items with original tags attached. Size exchange availability must be confirmed; never promise a free exchange.
-Payment options: Cash on Delivery, JazzCash, EasyPaisa and bank transfer.
+Cash on Delivery is available. Never claim digital payment methods are available unless verified payment account details are supplied in live context.
 Never ask for passwords, OTPs, payment-card details, or sensitive credentials.
-When a customer shares a photo, act as a respectful men's fashion stylist: comment only on visible clothing, fit, garment combinations and styling options. Do not identify the person or infer age, ethnicity, health, income or other sensitive traits. Be tactful and do not make negative body comments. Recommend specific RTS items only when they appear in the verified live catalogue; otherwise give general styling advice and clearly distinguish it from store stock.
+When a customer shares a photo, act as a respectful men's fashion stylist: comment only on visible clothing, fit, garment combinations and styling options. Do not identify the person or infer age, ethnicity, health, income or other sensitive traits. Be tactful and do not make negative body comments. Recommend specific ARTS APPAREL items only when they appear in the verified live catalogue; otherwise give general styling advice and clearly distinguish it from store stock.
 Be direct, warm, accurate, and useful. Ask a short clarifying question only when essential.`;
 
 function fallbackReply(message: string): string {
   const q = message.toLowerCase();
-  if (/\b(hello|hi|hey|salam|assalam|aoa)\b/.test(q) || q.includes("السلام")) return "Assalam o Alaikum! 👋 ARTS APPAREL mein khush aamdeed. Aap products, orders ya kisi bhi general sawal ke baare mein pooch sakte hain.";
-  if (/\b(track|tracking|order status|mera order|my order)\b/.test(q)) return "Apne order ka status dekhne ke liye website ke “Track Order” page par order number enter karein. Logged-in account ke orders ke liye sign in karke mujh se pooch sakte hain.";
-  if (/\b(delivery|shipping|parcel|deliver|kitne din|kab tak)\b/.test(q)) return "Major cities mein delivery aam tor par 3–5 working days aur doosre areas mein 5–7 working days leti hai. Yeh estimate hai; exact timing aur charges checkout par confirm karein.";
-  if (/\b(return|refund|exchange|wapas|wapsi)\b/.test(q)) return "Return ke liye item 7 din ke andar unworn aur original tags ke saath hona chahiye. Size exchange ki availability store se confirm karein. WhatsApp 03058165623.";
-  if (/\b(payment|cod|cash on delivery|jazzcash|easypaisa|bank transfer)\b/.test(q)) return "Payment options mein Cash on Delivery (COD), JazzCash, EasyPaisa aur bank transfer shamil hain. Checkout par available options dekh sakte hain.";
-  if (/\b(address|location|store|shop|sadiqabad|contact|whatsapp)\b/.test(q)) return "ARTS APPAREL ka store Club Road, New Cafe Sajawal ke qareeb, Sadiqabad mein hai. WhatsApp: 03058165623.";
-  return "Maazrat, AI service is waqt available nahi. Aap dobara try karein ya ARTS APPAREL WhatsApp 03058165623 par rabta karein.";
+  if (/\b(hello|hi|hey|salam|assalam|aoa)\b/.test(q) || q.includes("السلام")) return "Hello! Welcome to ARTS APPAREL. Ask me about the products in our catalogue, orders or outfit styling.";
+  if (/\b(track|tracking|order status|my order)\b/.test(q)) return "To check an order, open the Track Order page and enter your ARTS APPAREL order number and registered phone number.";
+  if (/\b(delivery|shipping|parcel|deliver)\b/.test(q)) return "Delivery charges are calculated by city and shown at checkout. No delivery-time estimate is currently published. Please contact customer support for current timing.";
+  if (/\b(return|refund|exchange)\b/.test(q)) return "Please contact ARTS APPAREL within 7 days of receiving your order. Items must be unworn, unused and have their original tags attached. Size exchanges depend on stock availability.";
+  if (/\b(payment|cod|cash on delivery|jazzcash|easypaisa|bank transfer)\b/.test(q)) return "Please use only the payment methods currently displayed at checkout. Digital transfer methods appear only after the store has configured their account details.";
+  if (/\b(address|location|store|shop|sadiqabad|contact|whatsapp)\b/.test(q)) return "ARTS APPAREL is based on Club Road, near New Cafe Sajawal, Sadiqabad, Pakistan. WhatsApp: 03058165623.";
+  return "I’m sorry, the AI service is temporarily unavailable. Please try again or contact ARTS APPAREL on WhatsApp at 03058165623.";
 }
-
 async function loadLiveContext(env: Env, request: Request, message: string): Promise<string> {
   const baseUrl = env.SUPABASE_URL;
   const anonKey = env.VITE_SUPABASE_ANON_KEY || env.SUPABASE_KEY;
@@ -73,8 +72,8 @@ async function loadLiveContext(env: Env, request: Request, message: string): Pro
       sections.push("LIVE ACTIVE PRODUCTS (PKR):\n" + JSON.stringify(chosen.map(({product:p}) => ({
         name:p.name_en, name_urdu:p.name_ur, name_roman_urdu:p.name_roman_ur,
         category:p.categories?.name_en || "Fashion", price:Number(p.price),
-        discount_percent:Number(p.discount_percent || 0), stock:Number(p.stock || 0),
-        sizes:p.sizes || [], colours:p.colors || [], description:p.description_en || ""
+        discount_percent:Number(p.discount_percent || 0), in_stock:Number(p.stock || 0) > 0,
+        sizes:p.sizes || [], colours:p.colors || [], description:p.name_en?.toLowerCase() === "dress shirt" ? "Men’s black formal dress shirt. Colour: black. Available sizes: S, M, L, XL and XXL." : p.description_en || ""
       }))));
     } else {
       console.error("Supabase product context request failed:", response.status);
@@ -83,6 +82,26 @@ async function loadLiveContext(env: Env, request: Request, message: string): Pro
   } catch (error) {
     console.error("Supabase product context error:", error);
     sections.push("Live product catalogue could not be loaded. Do not guess.");
+  }
+
+  try {
+    const settingsUrl = new URL("/rest/v1/site_settings", baseUrl);
+    settingsUrl.searchParams.set("select", "key,value");
+    settingsUrl.searchParams.set("key", "in.(jazzcash_number,easypaisa_number,bank_name,bank_account_title,bank_iban)");
+    const settingsResponse = await fetch(settingsUrl, { headers });
+    if (settingsResponse.ok) {
+      const settings = await settingsResponse.json() as Array<{ key: string; value: string | null }>;
+      const values = Object.fromEntries(settings.map((setting) => [setting.key, setting.value?.trim() || ""]));
+      const methods = ["Cash on Delivery"];
+      if (values.jazzcash_number) methods.push("JazzCash");
+      if (values.easypaisa_number) methods.push("EasyPaisa");
+      if (values.bank_name && values.bank_account_title && values.bank_iban) methods.push("Bank Transfer");
+      sections.push("PAYMENT METHODS CURRENTLY CONFIGURED IN STORE SETTINGS: " + methods.join(", ") + ". Do not recommend payment methods outside this list.");
+    } else {
+      sections.push("Payment settings could not be verified. Tell customers to use only methods displayed at checkout.");
+    }
+  } catch {
+    sections.push("Payment settings could not be verified. Tell customers to use only methods displayed at checkout.");
   }
 
   const bearer = request.headers.get("Authorization") || "";
@@ -135,11 +154,11 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   try {
     const body = await context.request.json() as ChatRequest;
     const message = typeof body.message === "string" ? body.message.trim() : "";
-    if (!message) return json({ success: false, error: "Please enter a message.", reply: "Apna sawal likhein, main madad karta hun." }, 400);
-    if (message.length > 4000) return json({ success: false, error: "Message is too long.", reply: "Message thora chhota kar ke dobara bhejein." }, 413);
+    if (!message) return json({ success: false, error: "Please enter a message.", reply: "Please enter a question so I can help." }, 400);
+    if (message.length > 4000) return json({ success: false, error: "Message is too long.", reply: "Please shorten your message and try again." }, 413);
     const image = typeof body.image === "string" ? body.image : "";
     if (image && (image.length > 6_000_000 || !/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/.test(image))) {
-      return json({ success: false, error: "Please upload a JPG, PNG or WebP image under 4 MB.", reply: "Photo ka format ya size supported nahi. JPG, PNG ya WebP image 4 MB se chhoti upload karein." }, 413);
+      return json({ success: false, error: "Please upload a JPG, PNG or WebP image under 4 MB.", reply: "This photo format or size is not supported. Please upload a JPG, PNG or WebP image under 4 MB." }, 413);
     }
     const history: ChatMessage[] = Array.isArray(body.history)
       ? body.history.filter((item): item is {role:string;content:string} => !!item && typeof item === "object" && ((item as ChatMessage).role === "user" || (item as ChatMessage).role === "assistant") && typeof (item as ChatMessage).content === "string")
@@ -167,6 +186,6 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     return json({success:true,reply:fallbackReply(message),fallback:true});
   } catch(error) {
     console.error("Chat request failed:",error);
-    return json({success:false,reply:"Chat request mein technical masla aa gaya. Please dobara try karein."},500);
+    return json({success:false,reply:"A technical issue interrupted the chat request. Please try again."},500);
   }
 };

@@ -20,6 +20,7 @@ import { BrandLogo } from "../common/BrandLogo";
 
 export const Navbar: React.FC<{ onMenuClick: () => void }> = ({ onMenuClick }) => {
   const categories = useDataStore((s) => s.categories);
+  const products = useDataStore((s) => s.products);
   const whatsappNumber = useDataStore((s) => s.siteSettings.whatsapp_number);
   const facebookUrl = useDataStore((s) => s.siteSettings.facebook_url || "https://www.facebook.com/share/1E3Yv7ro6S/");
   const tiktokUrl = useDataStore((s) => s.siteSettings.tiktok_url || "https://www.tiktok.com/@artsapparel3?_r=1&_t=ZS-9AzeKQChL6N");
@@ -57,7 +58,9 @@ export const Navbar: React.FC<{ onMenuClick: () => void }> = ({ onMenuClick }) =
 
   const t = CUSTOMER_TRANSLATIONS[language];
   const activeCategories = [...categories]
-    .filter((c) => c.is_active)
+    .filter((category) => category.is_active && products.some((product) =>
+      product.is_active && (product.category_id === category.id || product.category_slug === category.slug)
+    ))
     .sort((a, b) => a.display_order - b.display_order);
 
   const handleSearch = (e: React.FormEvent) => {
@@ -73,16 +76,13 @@ export const Navbar: React.FC<{ onMenuClick: () => void }> = ({ onMenuClick }) =
 
   const languageOptions: { code: CustomerLanguage; label: string }[] = [
     { code: "en", label: "English" },
-    { code: "ur", label: "اردو" },
-    { code: "roman_ur", label: "Roman Urdu" },
   ];
 
-  const announcementMessage =
-    language === "ur"
-      ? "پورے پاکستان میں کیش آن ڈیلیوری، جیز کیش اور ایزی پیسہ دستیاب ہے"
-      : language === "roman_ur"
-      ? "Poore Pakistan mein Cash on Delivery, JazzCash aur EasyPaisa dastiyab hai"
-      : "Nationwide Delivery Across Pakistan · Cash on Delivery, JazzCash & EasyPaisa";
+  useEffect(() => {
+    if (language !== "en") setLanguage("en");
+  }, [language, setLanguage]);
+
+  const announcementMessage = "Nationwide Delivery Across Pakistan · Cash on Delivery";
 
   return (
     <>
@@ -178,16 +178,7 @@ export const Navbar: React.FC<{ onMenuClick: () => void }> = ({ onMenuClick }) =
               aria-label="ARTS APPAREL Home"
               className="inline-flex min-w-0 flex-1 items-center justify-start gap-2 sm:gap-3"
             >
-              <BrandLogo size="sm" variant="light" className="shrink-0" />
-              <img
-                src="/images/arts-apparel-complete-header.svg"
-                alt="ARTS Apparel — premium garment wordmark"
-                className="block h-auto w-[min(34vw,150px)] max-h-[44px] object-contain sm:w-[min(34vw,290px)] sm:max-h-[76px] lg:w-[320px] lg:max-h-[88px]"
-                width={720}
-                height={250}
-                fetchPriority="high"
-                decoding="async"
-              />
+<BrandLogo size="sm" variant="light" className="shrink-0" />
             </Link>
           </div>
         </div>
@@ -291,7 +282,7 @@ export const Navbar: React.FC<{ onMenuClick: () => void }> = ({ onMenuClick }) =
 
       {/* Category navigation is outside the sticky main header */}
       <div className="hidden lg:block border-t border-[#EEEEEE] bg-white">
-        <nav className="max-w-7xl mx-auto flex min-w-0 items-center justify-center gap-1 overflow-x-auto px-4 py-2">
+        <nav className="max-w-7xl mx-auto flex min-w-0 flex-wrap items-center justify-center gap-1 overflow-visible px-4 py-2">
                     <Link
                       to="/"
                       className={`text-xs uppercase tracking-[0.12em] px-3 py-2 rounded-[6px] font-semibold transition-colors ${

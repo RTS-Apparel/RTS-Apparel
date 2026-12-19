@@ -19,13 +19,13 @@ export const CUSTOMER_TRANSLATIONS: Record<
     myOrders: "My Orders",
     checkout: "Checkout",
     orderTracking: "Order Tracking",
-    freeDelivery: "Free Delivery",
+    freeDelivery: "Delivery Charges",
     contactUs: "Contact Us",
     myAccount: "My Account",
     agentHub: "Agent Hub",
     bag: "Bag",
-    smartSearch: "Smart Search",
-    searchPlaceholder: "Search kurtas, shirts, jackets...",
+    smartSearch: "Search Products",
+    searchPlaceholder: "Search products...",
     searchGo: "Search",
     signIn: "Sign In",
     signUp: "Sign Up",
@@ -38,11 +38,11 @@ export const CUSTOMER_TRANSLATIONS: Record<
     // Home Page
     heroBadge: "ARTS APPAREL · Futuristic Dark Luxury · 2026",
     joinAgentNetwork: "Join Partner Agent Network",
-    heroPriceCaption: "Bespoke Hand-Finished Plackets & Brass Hardware",
-    trustDelivery: "Nationwide Delivery in 3–5 Business Days",
-    trustExchange: "7-Day Complimentary Size Exchange",
-    trustPayments: "COD · JazzCash · EasyPaisa · Meezan Bank",
-    trustReferral: "Partner Referral Code: RTS-ALI123",
+    heroPriceCaption: "Product details shown in the live catalogue",
+    trustDelivery: "Delivery Charges by City",
+    trustExchange: "Returns & Exchanges",
+    trustPayments: "Cash on Delivery",
+    trustReferral: "Agent order assignments are managed by the store admin.",
     sec1Kicker: "01. Sartorial Departments",
     shopByCategory: "Shop by Category",
     browseAllGarments: "Browse All Garments →",
@@ -60,7 +60,7 @@ export const CUSTOMER_TRANSLATIONS: Record<
     sec5Kicker: "05. The ARTS APPAREL Partner Network",
     partnerHeading: "Earn Commissions as an Approved ARTS APPAREL Style Partner",
     partnerSub:
-      "Stylists, creators, and menswear enthusiasts across Pakistan earn direct commission on every order placed with their personal ARTS APPAREL referral code. Track real-time referrals and request instant payouts via JazzCash, EasyPaisa, or Bank Transfer.",
+      "Agent applications are reviewed by the team. Orders are credited only after an approved agent is assigned by the store admin. Commission and payout eligibility are confirmed by the team.",
     openAgentDashboard: "Open Agent Dashboard",
     applyAgentAccount: "Apply for Agent Account",
 
@@ -92,7 +92,7 @@ export const CUSTOMER_TRANSLATIONS: Record<
     shoppingBag: "Shopping Bag",
     emptyBagTitle: "Your Shopping Bag is Empty",
     emptyBagSub:
-      "Explore our hand-loomed Karandi Kurtas, Egyptian cotton shirts, and suede outerwear.",
+      "Browse the products currently available in our online catalogue.",
     browseCollections: "Browse Collections",
     orderSummary: "Order Summary",
     selectDeliveryCity: "Select Delivery City (Auto-calculates Charge)",
@@ -123,14 +123,14 @@ export const CUSTOMER_TRANSLATIONS: Record<
     trackHeading: "Order Tracking",
     trackSub:
       "Enter both your ARTS APPAREL Order Number and registered Phone Number to verify and inspect live delivery progress.",
-    orderNumberPlaceholder: "Order Number (e.g. RTS-2026-0001)",
+    orderNumberPlaceholder: "Order Number (e.g. ARTS-2026-0001)",
     phoneVerifyPlaceholder: "Verification Phone Number (e.g. 0301-7766554)",
     trackBtn: "Track Order",
     dispatchDetails: "Dispatch Details",
 
     // Footer
     footerTagline:
-      "Premium Men's Fashion. Bespoke Karandi Kurtas, two-ply Egyptian cotton shirts, and full-grain suede outerwear by ARTS APPAREL.",
+      "Explore men's clothing currently listed in the ARTS APPAREL online catalogue.",
     collections: "Collections",
     clientCare: "Client Care",
     conciergePayments: "Concierge & Payments",
@@ -145,13 +145,13 @@ export const CUSTOMER_TRANSLATIONS: Record<
     myOrders: "میرے آرڈرز",
     checkout: "چیک آؤٹ",
     orderTracking: "آرڈر ٹریکنگ",
-    freeDelivery: "مفت ڈیلیوری",
+    freeDelivery: "ڈیلیوری چارجز",
     contactUs: "رابطہ کریں",
     myAccount: "میرا اکاؤنٹ",
     agentHub: "ایجنٹ پورٹل",
     bag: "بیگ",
     smartSearch: "سمارٹ سرچ",
-    searchPlaceholder: "کرتہ شلوار، شرٹس، جیکٹس تلاش کریں...",
+    searchPlaceholder: "مصنوعات تلاش کریں...",
     searchGo: "تلاش",
     signIn: "سائن ان کریں",
     signUp: "نیا اکاؤنٹ بنائیں",
@@ -164,11 +164,11 @@ export const CUSTOMER_TRANSLATIONS: Record<
     // Home Page
     heroBadge: "لاہور فلیگ شپ اٹیلیئر · موسمِ سرما 2026",
     joinAgentNetwork: "پارٹنر ایجنٹ نیٹ ورک میں شامل ہوں",
-    heroPriceCaption: "ہاتھ سے تیار کردہ نفیس کڑھائی اور پیتل کے بٹن",
-    trustDelivery: "پورے پاکستان میں 3 سے 5 دن میں ڈیلیوری",
-    trustExchange: "7 دن کے اندر مفت سائز ایکسچینج",
-    trustPayments: "کیش آن ڈیلیوری · جاز کیش · ایزی پیسہ · میزان بینک",
-    trustReferral: "پارٹنر ریفرل کوڈ: RTS-ALI123",
+    heroPriceCaption: "تفصیلات اور دستیابی موجودہ کیٹلاگ کے مطابق",
+    trustDelivery: "شہر کے مطابق ڈیلیوری چارجز",
+    trustExchange: "واپسی اور سائز ایکسچینج",
+    trustPayments: "کیش آن ڈیلیوری",
+    trustReferral: "آرڈر ایجنٹ کو ایڈمن کی جانب سے تفویض کیے جاتے ہیں۔",
     sec1Kicker: "01. ملبوسات کی اقسام",
     shopByCategory: "اقسام کے مطابق خریداری کریں",
     browseAllGarments: "تمام ملبوسات دیکھیں ←",
@@ -217,7 +217,7 @@ export const CUSTOMER_TRANSLATIONS: Record<
     // Cart & Checkout
     shoppingBag: "شاپنگ بیگ",
     emptyBagTitle: "آپ کا شاپنگ بیگ خالی ہے",
-    emptyBagSub: "ہمارے خالص کرنڈی کرتہ شلوار، کاٹن شرٹس اور جیکٹس دریافت کریں۔",
+    emptyBagSub: "ہمارے موجودہ کیٹلاگ میں دستیاب مصنوعات دیکھیں۔",
     browseCollections: "کلیکشنز دیکھیں",
     orderSummary: "آرڈر کا خلاصہ",
     selectDeliveryCity: "ڈیلیوری کا شہر منتخب کریں",
@@ -248,14 +248,14 @@ export const CUSTOMER_TRANSLATIONS: Record<
     trackHeading: "آرڈر ٹریکنگ",
     trackSub:
       "اپنے آرڈر کی لائیو معلومات دیکھنے کے لیے آرڈر نمبر اور موبائل نمبر دونوں درج کریں۔",
-    orderNumberPlaceholder: "آرڈر نمبر (مثلاً RTS-2026-0001)",
+    orderNumberPlaceholder: "آرڈر نمبر (مثلاً ARTS-2026-0001)",
     phoneVerifyPlaceholder: "موبائل نمبر (مثلاً 0301-7766554)",
     trackBtn: "آرڈر ٹریک کریں",
     dispatchDetails: "ترسیل کی تفصیلات",
 
     // Footer
     footerTagline:
-      "پاکستان کا پریمیم مینز فیشن برانڈ — لاہور میں تیار کردہ خالص کرنڈی کرتہ شلوار، شرٹس اور جیکٹس۔",
+      "ARTS APPAREL کے موجودہ آن لائن کیٹلاگ میں دستیاب مردانہ ملبوسات دیکھیں۔",
     collections: "کلیکشنز",
     clientCare: "کسٹمر سروس",
     conciergePayments: "رابطہ اور ادائیگی",
@@ -270,13 +270,13 @@ export const CUSTOMER_TRANSLATIONS: Record<
     myOrders: "Mere Orders",
     checkout: "Checkout",
     orderTracking: "Order Track Karein",
-    freeDelivery: "Muft Delivery",
+    freeDelivery: "Delivery Charges",
     contactUs: "Rabta Karein",
     myAccount: "Mera Account",
     agentHub: "Agent Portal",
     bag: "Bag",
-    smartSearch: "Smart Search",
-    searchPlaceholder: "Kurta, shirts, jackets talash karein...",
+    smartSearch: "Search Products",
+    searchPlaceholder: "Products talash karein...",
     searchGo: "Talash Karein",
     signIn: "Sign In Karein",
     signUp: "Account Banayein",
@@ -287,13 +287,13 @@ export const CUSTOMER_TRANSLATIONS: Record<
     inStock: "stock mein",
 
     // Home Page
-    heroBadge: "Lahore Flagship Atelier · Sardiyon Ka Collection 2026",
+    heroBadge: "ARTS APPAREL · Men’s Fashion",
     joinAgentNetwork: "Partner Agent Network Join Karein",
-    heroPriceCaption: "Hath Se Tayyar Karda Karhai Aur Brass Buttons",
-    trustDelivery: "Poore Pakistan Mein 3–5 Din Mein Delivery",
-    trustExchange: "7 Din Mein Muft Size Exchange",
-    trustPayments: "COD · JazzCash · EasyPaisa · Meezan Bank",
-    trustReferral: "Partner Referral Code: RTS-ALI123",
+    heroPriceCaption: "Product details from the current catalogue",
+    trustDelivery: "City-Based Delivery Charges",
+    trustExchange: "Returns & Exchanges",
+    trustPayments: "Cash on Delivery",
+    trustReferral: "Agent order assignments are managed by the store admin.",
     sec1Kicker: "01. Libas Ki Iqsam",
     shopByCategory: "Category Ke Mutabiq Khareedari",
     browseAllGarments: "Tamam Libas Dekhein →",
@@ -311,7 +311,7 @@ export const CUSTOMER_TRANSLATIONS: Record<
     sec5Kicker: "05. ARTS APPAREL Partner Network",
     partnerHeading: "ARTS APPAREL Style Partner Ban Kar Commission Kamayein",
     partnerSub:
-      "Apne referral code ke zariye har order par commission hasil karein aur JazzCash, EasyPaisa ya Bank Transfer se payout lein.",
+      "Agent approval aur order assignment store admin ke zariye hoti hai. Commission aur payout ki sharaait team confirm karti hai.",
     openAgentDashboard: "Agent Dashboard Kholein",
     applyAgentAccount: "Agent Account Ke Liye Apply Karein",
 
@@ -343,7 +343,7 @@ export const CUSTOMER_TRANSLATIONS: Record<
     shoppingBag: "Shopping Bag",
     emptyBagTitle: "Aap Ka Shopping Bag Khali Hai",
     emptyBagSub:
-      "Hamare hand-loomed Karandi Kurtas, Egyptian cotton shirts aur jackets dekhein.",
+      "Hamare Browse products currently available in our catalogue.",
     browseCollections: "Collections Dekhein",
     orderSummary: "Order Ka Khulasa",
     selectDeliveryCity: "Delivery Shehar Muntakhib Karein",
@@ -374,14 +374,14 @@ export const CUSTOMER_TRANSLATIONS: Record<
     trackHeading: "Order Track Karein",
     trackSub:
       "Apne order ka live status dekhne ke liye Order Number aur apna Mobile Number dono darj karein.",
-    orderNumberPlaceholder: "Order Number (maslan RTS-2026-0001)",
+    orderNumberPlaceholder: "Order Number (maslan ARTS-2026-0001)",
     phoneVerifyPlaceholder: "Verification Mobile Number (maslan 0301-7766554)",
     trackBtn: "Order Track Karein",
     dispatchDetails: "Delivery Ki Tafseelat",
 
     // Footer
     footerTagline:
-      "Pakistan ka premium men's fashion brand — Lahore mein tayyar karda Karandi Kurtas, shirts aur jackets.",
+      "ARTS APPAREL ke online catalogue mein mojood mardon ke libas dekhein.",
     collections: "Collections",
     clientCare: "Customer Care",
     conciergePayments: "Rabta Aur Payments",
@@ -464,9 +464,10 @@ export function getCategoryName(
   lang: CustomerLanguage | AdminLanguage
 ): string {
   if (!cat) return "";
-  if (lang === "ur") return cat.name_ur || cat.name_en;
-  if (lang === "roman_ur") return cat.name_roman_ur || cat.name_en;
-  return cat.name_en;
+  const canonicalName = cat.slug === "shalwar-qamiz" ? "Shalwar Qameez" : cat.name_en;
+  if (lang === "ur") return cat.name_ur || canonicalName;
+  if (lang === "roman_ur") return cat.name_roman_ur || canonicalName;
+  return canonicalName;
 }
 
 export function getProductName(
@@ -509,12 +510,12 @@ export function getBannerSubtitle(
   if (lang === "ur")
     return (
       ban.subtitle_ur ||
-      "ہاتھ سے تیار کردہ خالص کرنڈی کرتہ شلوار، مصری کاٹن شرٹس اور سوئیڈ جیکٹس۔"
+      "موجودہ کیٹلاگ میں دستیاب ملبوسات دیکھیں۔"
     );
   if (lang === "roman_ur")
     return (
       ban.subtitle_roman_ur ||
-      "Hand-loomed Karandi Kurtas, Egyptian cotton shirts aur lambskin suede jackets."
+      "Hamare ARTS APPAREL catalogue mein mojood products dekhein."
     );
-  return ban.subtitle_en || "";
+  return ban.subtitle_en || "Explore the clothing currently available in the ARTS APPAREL catalogue.";
 }

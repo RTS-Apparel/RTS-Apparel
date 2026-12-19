@@ -7,25 +7,30 @@ import { PageHeading } from "../components/layout/PageHeading";
 
 export const ContactPage: React.FC = () => {
   const siteSettings = useDataStore((s) => s.siteSettings);
-  const addToast = useDataStore((s) => s.addToast);
+
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [formMessage, setFormMessage] = useState("");
   const [message, setMessage] = useState("");
 
   const shopAddress =
     siteSettings.physical_address?.trim() ||
-    "Club Road Near New Cafe Sajawal Sadiqabad, Sadiqabad Pakistan";
+    "Club Road, near New Cafe Sajawal, Sadiqabad, Pakistan";
   const shopPhone = siteSettings.whatsapp_number?.trim() || "03058165623";
   const facebookUrl = siteSettings.facebook_url?.trim() || "";
   const tiktokUrl = siteSettings.tiktok_url?.trim() || "";
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !message.trim()) return;
-    addToast("Message sent to ARTS APPAREL Concierge");
-    setName("");
-    setPhone("");
-    setMessage("");
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      setFormMessage("Please complete the required fields.");
+      return;
+    }
+    const subject = encodeURIComponent("Website enquiry from " + name.trim());
+    const body = encodeURIComponent("Name: " + name.trim() + "\nEmail: " + email.trim() + "\nPhone: " + (phone.trim() || "Not provided") + "\n\n" + message.trim());
+    setFormMessage("Your email application should open with this enquiry ready to send. The website has not sent an email automatically.");
+    window.location.href = "mailto:artsapparel@gmail.com?subject=" + subject + "&body=" + body;
   };
 
   return (
@@ -133,6 +138,7 @@ export const ContactPage: React.FC = () => {
               <input
                 id="contact-name"
                 type="text"
+                autoComplete="name"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -150,12 +156,26 @@ export const ContactPage: React.FC = () => {
               <input
                 id="contact-phone"
                 type="tel"
+                autoComplete="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="03058165623"
+                placeholder="e.g. 03XX-XXXXXXX"
                 className="w-full h-10 px-3 rounded-[6px] bg-[#FFFFFF] border border-[#E0E0E0] focus:border-2 focus:border-[#E63946] focus:outline-none text-sm font-mono text-[#1A1A1A] placeholder:text-[#999999]"
               />
             </div>
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="contact-email" className="text-xs font-medium text-[#1A1A1A]">Email Address *</label>
+            <input
+              id="contact-email"
+              type="email"
+              required
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="name@example.com"
+              className="w-full h-10 px-3 rounded-[6px] bg-[#FFFFFF] border border-[#E0E0E0] focus:border-2 focus:border-[#E63946] focus:outline-none text-sm text-[#1A1A1A] placeholder:text-[#999999]"
+            />
           </div>
           <div className="space-y-1">
             <label
@@ -174,6 +194,7 @@ export const ContactPage: React.FC = () => {
               className="w-full p-3 rounded-[6px] bg-[#FFFFFF] border border-[#E0E0E0] focus:border-2 focus:border-[#E63946] focus:outline-none text-sm text-[#1A1A1A] placeholder:text-[#999999]"
             />
           </div>
+          {formMessage && <p role="status" className="text-xs text-[#555555]">{formMessage}</p>}
           <motion.button
             type="submit"
             whileHover={buttonHover}

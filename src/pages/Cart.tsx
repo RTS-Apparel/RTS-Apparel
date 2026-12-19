@@ -18,6 +18,7 @@ import { LuxuryImage } from "../components/common/LuxuryImage";
 import { CUSTOMER_TRANSLATIONS, getProductName } from "../lib/i18n";
 import { pageVariants } from "../lib/animations";
 import { PageHeading } from "../components/layout/PageHeading";
+import { STORE_POLICIES } from "../lib/storePolicies";
 
 export const CartPage: React.FC = () => {
   const {
@@ -35,7 +36,7 @@ export const CartPage: React.FC = () => {
 
   const activeCities = allDeliveryRates.filter((r) => r.is_active);
   const deliveryCharge =
-    activeCities.find((r) => r.city_name === selectedCity)?.charge ?? 250;
+    activeCities.find((r) => r.city_name === selectedCity)?.charge ?? STORE_POLICIES.delivery.fallbackCharge;
 
   if (enrichedItems.length === 0) {
     return (
@@ -52,7 +53,7 @@ export const CartPage: React.FC = () => {
         </h1>
         <p className="text-sm text-[#666666]">{t.emptyBagSub}</p>
         <Link
-          to="/category/kurta-shalwar"
+          to="/products/all"
           className="btn-primary-futuristic inline-flex items-center gap-2 px-6 py-3 rounded-[6px] bg-[#E63946] text-[#FFFFFF] font-semibold text-sm hover:bg-[#C1121F]"
         >
           <span>{t.browseCollections}</span>

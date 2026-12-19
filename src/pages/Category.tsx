@@ -72,7 +72,7 @@ export const CategoryPage: React.FC = () => {
     >
       <PageHeading
         title={displayCat}
-        subtitle={`${filteredProducts.length} ${t.itemsCount} · Premium Men's Fashion`}
+        subtitle={`${filteredProducts.length} ${filteredProducts.length === 1 ? "item" : t.itemsCount} · ARTS APPAREL`}
         breadcrumbs={[
           { label: t.home, href: "/" },
           { label: displayCat },
@@ -97,7 +97,7 @@ export const CategoryPage: React.FC = () => {
           />
         </div>
         <div className="lg:col-span-9">
-          <ProductGrid products={filteredProducts} categories={categories} />
+          <ProductGrid products={filteredProducts} categories={categories} emptyMessage={selectedSize || selectedColor || onlyDiscounted || maxPrice < 15000 ? "No products match the selected filters." : "No products in this category yet."} />
         </div>
       </div>
     </motion.main>

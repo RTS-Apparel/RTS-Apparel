@@ -14,18 +14,10 @@ export function OptimizedImage({
   const [loaded, setLoaded] = useState(false)
   const [error, setError] = useState(false)
 
-  // Normalize Unsplash query params if multiple '?' exist (e.g. when ?w=400... is appended to an already parameterized URL)
-  const normalizedSrc = React.useMemo(() => {
-    if (!src) return ''
-    const parts = src.split('?')
-    if (parts.length > 2) {
-      return `${parts[0]}?${parts[parts.length - 1]}`
-    }
-    return src
-  }, [src])
+  const normalizedSrc = src || "";
 
   // Fallback image if error
-  const fallback = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%231A1A1A'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23E63946' font-size='14' font-family='sans-serif'%3EARTS APPAREL%3C/text%3E%3C/svg%3E"
+  const fallback = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%231A1A1A'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23E63946' font-size='14' font-family='sans-serif'%3EImage unavailable%3C/text%3E%3C/svg%3E"
 
   return (
     <div style={{ 
@@ -79,7 +71,7 @@ export function OptimizedImage({
         }}>
           <div style={{ fontSize: '32px' }}>👕</div>
           <span style={{ color: '#E63946', fontSize: '12px', fontWeight: 700, letterSpacing: '2px' }}>
-            ARTS APPAREL
+            Image unavailable
           </span>
         </div>
       )}

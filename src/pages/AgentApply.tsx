@@ -22,7 +22,8 @@ export const AgentApplyPage: React.FC = () => {
 
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
-  const [city, setCity] = useState("Lahore");
+  const [city, setCity] = useState("");
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [whatsapp, setWhatsapp] = useState("");
   const [reason, setReason] = useState("");
   const [password, setPassword] = useState("");
@@ -33,6 +34,8 @@ export const AgentApplyPage: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    if (!acceptedTerms) { setError("Please confirm the application terms."); return; }
+    if (password.length < 12 || !/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/[0-9]/.test(password)) { setError("Password must be at least 12 characters and include uppercase, lowercase and a number."); return; }
     setLoading(true);
 
     try {
@@ -158,6 +161,7 @@ export const AgentApplyPage: React.FC = () => {
             <input
               id="aa-name"
               type="text"
+              autoComplete="name"
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
@@ -178,10 +182,11 @@ export const AgentApplyPage: React.FC = () => {
               <input
                 id="aa-phone"
                 type="tel"
+                autoComplete="tel"
                 required
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="0305-8165623"
+                placeholder="e.g. 03XX-XXXXXXX"
                 className="w-full h-11 px-3.5 rounded-[6px] bg-[#FFFFFF] border border-[#E0E0E0] text-sm font-mono text-[#1A1A1A] placeholder:text-[#999999] focus:border-2 focus:border-[#E63946] focus:outline-none"
               />
             </div>
@@ -197,6 +202,7 @@ export const AgentApplyPage: React.FC = () => {
               <input
                 id="aa-city"
                 type="text"
+                autoComplete="address-level2"
                 required
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
@@ -217,10 +223,11 @@ export const AgentApplyPage: React.FC = () => {
             <input
               id="aa-whatsapp"
               type="tel"
+              autoComplete="tel"
               required
               value={whatsapp}
               onChange={(e) => setWhatsapp(e.target.value)}
-              placeholder="0305-8165623"
+              placeholder="e.g. 03XX-XXXXXXX"
               className="w-full h-11 px-3.5 rounded-[6px] bg-[#FFFFFF] border border-[#E0E0E0] text-sm font-mono text-[#1A1A1A] placeholder:text-[#999999] focus:border-2 focus:border-[#E63946] focus:outline-none"
             />
           </div>
@@ -254,14 +261,19 @@ export const AgentApplyPage: React.FC = () => {
               id="aa-password"
               type="password"
               required
-              minLength={6}
+              minLength={12}
+              pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{12,}"
+              autoComplete="new-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Minimum 6 characters"
+              placeholder="At least 12 characters"
               className="w-full h-11 px-3.5 rounded-[6px] bg-[#FFFFFF] border border-[#E0E0E0] text-sm text-[#1A1A1A] placeholder:text-[#999999] focus:border-2 focus:border-[#E63946] focus:outline-none"
             />
           </div>
 
+          <div className="rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] p-3 text-xs leading-relaxed text-[#555555]"><p className="font-semibold text-[#1A1A1A]">How agent orders and commission work</p><p className="mt-1">Only approved agents can receive orders. Orders must be assigned to you by the ARTS APPAREL admin. The commission rate and payout eligibility are confirmed by the team; submitting this form does not guarantee approval or a commission.</p></div>
+          <label className="flex items-start gap-2 text-xs leading-relaxed text-[#555555]"><input type="checkbox" required checked={acceptedTerms} onChange={(e) => setAcceptedTerms(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#E63946]" /><span>I confirm my information is accurate and agree to the application review and admin-controlled order assignment process.</span></label>
+          <p className="text-[11px] text-[#777777]">Password requirement: 12+ characters with uppercase, lowercase and at least one number.</p>
           <button
             type="submit"
             disabled={loading}

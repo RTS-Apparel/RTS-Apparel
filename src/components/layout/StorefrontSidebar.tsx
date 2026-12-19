@@ -14,8 +14,9 @@ import { CategoryIcon } from "../common/CategoryIcon";
 
 const StorefrontSidebar: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen, onClose }) => {
   const location = useLocation();
+  const products = useDataStore((s) => s.products);
   const categories = useDataStore((s) => s.categories)
-    .filter((category) => category.is_active)
+    .filter((category) => category.is_active && products.some((product) => product.is_active && (product.category_id === category.id || product.category_slug === category.slug)))
     .sort((a, b) => a.display_order - b.display_order);
   const language = useLanguageStore((s) => s.language);
   const siteSettings = useDataStore((s) => s.siteSettings);
@@ -45,7 +46,7 @@ const StorefrontSidebar: React.FC<{ isOpen: boolean; onClose: () => void }> = ({
             <Link to="/" onClick={closeMobile} className={navClass("/")}>
               <Home size={17} /><span>Home</span>
             </Link>
-            <Link to="/search" onClick={closeMobile} className={navClass("/search")}>
+            <Link to="/products/all" onClick={closeMobile} className={navClass("/search")}>
               <LayoutGrid size={17} /><span>All products</span>
             </Link>
             <button type="button" onClick={() => { setDrawerOpen(true); closeMobile(); }} className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-[#555555] transition-colors hover:bg-[#F5F5F5] hover:text-[#C1121F]">
@@ -89,7 +90,7 @@ const StorefrontSidebar: React.FC<{ isOpen: boolean; onClose: () => void }> = ({
         <div className="rounded-xl border border-[#EEEEEE] bg-white p-3.5 shadow-sm">
           <div className="mb-2 flex items-center justify-between">
             <span className="flex items-center gap-2 text-xs font-bold text-[#333333]"><ShoppingBag size={15} className="text-[#E63946]" />Order summary</span>
-            <span className="text-[10px] text-[#888888]">{totalCount} items</span>
+            <span className="text-[10px] text-[#888888]">{totalCount} {totalCount === 1 ? "item" : "items"}</span>
           </div>
           <div className="flex items-center justify-between text-xs text-[#777777]">
             <span>Subtotal</span><span className="font-mono font-semibold text-[#222222]">{formatPKR(totals.subtotal)}</span>
