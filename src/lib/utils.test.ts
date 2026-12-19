@@ -46,9 +46,9 @@ test("calculateOrderTotals computes subtotal, discount amount, and delivery char
   assert.equal(totals.totalAmount, 11250);
 });
 
-test("generateReferralCode and formatOrderNumber follow RTS conventions", () => {
-  assert.equal(generateReferralCode("Ali Raza", "123"), "RTS-ALIR123");
-  assert.equal(formatOrderNumber(42, 2026), "RTS-2026-0042");
+test("generateReferralCode and formatOrderNumber follow ARTS APPAREL conventions", () => {
+  assert.equal(generateReferralCode("Ali Raza", "123"), "ARTS-ALIR123");
+  assert.equal(formatOrderNumber(42, 2026), "ARTS-2026-0042");
 });
 
 test("formatPKR, isUrduText, and slugify work accurately", () => {
@@ -95,7 +95,7 @@ test("order totals normalize invalid quantities and prices", () => {
 });
 
 test("referral codes and order numbers handle fallback inputs", () => {
-  assert.match(generateReferralCode("", "invalid"), /^RTS-AGEN\d{3}$/);
-  assert.equal(formatOrderNumber(0, 2026), "RTS-2026-0001");
+  assert.match(generateReferralCode("", "invalid"), /^ARTS-AGEN\d{3}$/);
+  assert.equal(formatOrderNumber(0, 2026), "ARTS-2026-0001");
   assert.equal(slugify("   "), "");
 });
