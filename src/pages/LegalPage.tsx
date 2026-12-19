@@ -23,7 +23,7 @@ const pages: Record<string, { title: string; subtitle: string; sections: LegalSe
     sections: [
       { heading: "Orders and availability", paragraphs: ["Submitting an order is a request to purchase. Orders are subject to product availability, stock validation, delivery details and confirmation by ARTS APPAREL. Product images are illustrative; colours may look slightly different on different screens."] },
       { heading: "Prices and payments", paragraphs: ["Prices are displayed in Pakistani Rupees (PKR). The final order total, including applicable delivery charges and discounts, is shown at checkout. Digital payment instructions and account details must be checked on the website at the time of purchase. Never send passwords, OTPs or card PINs to anyone."] },
-      { heading: "Delivery", paragraphs: [STORE_POLICIES.delivery.customerMessage + " No delivery-time estimate is currently published. Please contact customer support for current timing. Please provide a complete and reachable delivery address and phone number."] },
+      { heading: "Delivery", paragraphs: [STORE_POLICIES.delivery.customerMessage + " " + STORE_POLICIES.delivery.timingMessage + " Please provide a complete and reachable delivery address and phone number."] },
       { heading: "Accounts and acceptable use", paragraphs: ["You are responsible for keeping your account credentials private and for providing accurate order information. Do not misuse the website, attempt unauthorised access, submit fraudulent orders or interfere with store services."] },
       { heading: "Changes and contact", paragraphs: ["We may update these terms when store services or requirements change. The version published on this page applies from its displayed publication date. For questions, contact artsapparel@gmail.com or WhatsApp 03058165623."] },
     ],
@@ -47,7 +47,7 @@ const LegalPage: React.FC = () => {
   return (
     <main className="max-w-4xl mx-auto px-4 md:px-8 py-12 space-y-8">
       <PageHeading title={page.title} subtitle={page.subtitle} breadcrumbs={[{ label: "Home", href: "/" }, { label: page.title }]} />
-      <p className="text-xs text-[#777777]">Last updated: 17 December 2026</p>
+      <p className="text-xs text-[#777777]">Last updated: 20 December 2026</p>
       <div className="rounded-xl border border-[#E5E5E5] bg-white p-6 md:p-8 space-y-7">
         {page.sections.map((section) => (
           <section key={section.heading} className="space-y-2">
