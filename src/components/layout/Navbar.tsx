@@ -16,7 +16,6 @@ import { useCart } from "../../hooks/useCart";
 import { CUSTOMER_TRANSLATIONS, getCategoryName } from "../../lib/i18n";
 import { CustomerLanguage } from "../../types";
 import { CategoryIcon } from "../common/CategoryIcon";
-import { BrandLogo } from "../common/BrandLogo";
 
 export const Navbar: React.FC<{ onMenuClick: () => void }> = ({ onMenuClick }) => {
   const categories = useDataStore((s) => s.categories);
