@@ -217,6 +217,7 @@ const AnimatedRoutes: React.FC = () => {
             </StorefrontLayout>
           }
         />
+        <Route path="/products/all" element={<StorefrontLayout><PageMotion><Search /></PageMotion></StorefrontLayout>} />
         <Route
           path="/search"
           element={
