@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigationType } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import Navbar from "./components/layout/Navbar";
@@ -126,14 +126,23 @@ const AnimatedRoutes: React.FC = () => {
   const navigationType = useNavigationType();
   const catalogueProducts = useDataStore((state) => state.products);
   const catalogueCategories = useDataStore((state) => state.categories);
+  const scrollPositions = useRef<Record<string, number>>({});
 
   useEffect(() => {
+    const locationKey = location.key;
     if (location.hash) {
       requestAnimationFrame(() => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView());
-    } else if (navigationType !== "POP") {
+    } else if (navigationType === "POP") {
+      requestAnimationFrame(() => window.scrollTo({ top: scrollPositions.current[locationKey] || 0, left: 0, behavior: "auto" }));
+    } else {
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     }
+    return () => {
+      scrollPositions.current[locationKey] = window.scrollY;
+    };
+  }, [location.key, location.hash, navigationType]);
 
+  useEffect(() => {
     const state = useDataStore.getState();
     const segments = location.pathname.split("/").filter(Boolean);
     const category = segments[0] === "category" ? state.categories.find((item) => item.slug === segments[1]) : undefined;
@@ -229,7 +238,7 @@ const AnimatedRoutes: React.FC = () => {
       document.head.appendChild(canonical);
     }
     canonical.href = "https://artsapparelsdk.com" + location.pathname + (location.pathname === "/products/all" && location.search.includes("featured=true") ? "?featured=true" : "");
-  }, [location.pathname, location.search, location.hash, navigationType, catalogueProducts, catalogueCategories]);
+  }, [location.pathname, location.search, catalogueProducts, catalogueCategories]);
 
   return (
     <AnimatePresence mode="wait">
