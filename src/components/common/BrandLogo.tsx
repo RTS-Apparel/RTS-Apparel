@@ -7,29 +7,15 @@ interface BrandLogoProps {
   className?: string;
 }
 
-export const BrandLogo: React.FC<BrandLogoProps> = ({
-  size = "md",
-  className = "",
-}) => {
-  const logoSizeClass =
-    size === "sm"
-      ? "h-12 w-12 sm:h-14 sm:w-14"
-      : size === "lg"
-      ? "h-[48px] w-[48px] sm:h-[76px] sm:w-[76px] lg:h-[120px] lg:w-[120px]"
-      : "h-[76px] w-[76px] sm:h-[84px] sm:w-[84px]";
-
+export const BrandLogo: React.FC<BrandLogoProps> = ({ showTagline = false, size = "md", variant = "dark", className = "" }) => {
+  const textSize = size === "sm" ? "text-lg sm:text-xl" : size === "lg" ? "text-3xl sm:text-5xl" : "text-2xl sm:text-3xl";
+  const primary = variant === "dark" ? "text-white" : "text-[#1A1A1A]";
   return (
-    <span className={`${logoSizeClass} rts-logo-orbit shrink-0 relative isolate inline-flex rounded-full p-[2px] ${className}`}>
-      <span className="rts-logo-core relative block h-full w-full overflow-hidden rounded-full bg-black">
-        <img
-          src="/images/rts-logo.webp"
-          alt="RTS Apparel Logo"
-          className="block h-full w-full rounded-full object-contain"
-          width={512}
-          height={512}
-          fetchPriority="high"
-        />
+    <span className={"inline-flex min-w-0 flex-col items-start leading-none " + className}>
+      <span className={"font-serif-display font-black tracking-tight whitespace-nowrap " + textSize + " " + primary}>
+        ARTS <span className="text-[#E63946]">APPAREL</span>
       </span>
+      {showTagline && <span className={"mt-2 text-[9px] font-semibold uppercase tracking-[0.22em] " + (variant === "dark" ? "text-[#CCCCCC]" : "text-[#666666]")}>Premium Men's Fashion</span>}
     </span>
   );
 };
