@@ -13,6 +13,7 @@ import {
 import { useDataStore } from "../../store/dataStore";
 import { CUSTOMER_TRANSLATIONS, getCategoryName } from "../../lib/i18n";
 import { BrandLogo } from "../common/BrandLogo";
+import { STORE_POLICIES } from "../../lib/storePolicies";
 
 export const Footer: React.FC = () => {
   const categories = useDataStore((s) => s.categories);
@@ -52,9 +53,9 @@ export const Footer: React.FC = () => {
             </div>
             <div>
               <h4 className="font-serif-display text-[#FFFFFF] text-base font-semibold">
-                {t.trustDelivery}
+                Delivery Charges
               </h4>
-              <p className="text-xs text-[#CCCCCC]">Delivery charges shown at checkout</p>
+              <p className="text-xs text-[#CCCCCC]">{STORE_POLICIES.delivery.customerMessage}</p>
             </div>
           </div>
 
@@ -64,9 +65,9 @@ export const Footer: React.FC = () => {
             </div>
             <div>
               <h4 className="font-serif-display text-[#FFFFFF] text-base font-semibold">
-                {t.trustExchange}
+                Returns & Exchanges
               </h4>
-              <p className="text-xs text-[#CCCCCC]">Exchange requests are subject to the published policy</p>
+              <p className="text-xs text-[#CCCCCC]">{STORE_POLICIES.returns.exchangeAvailability}</p>
             </div>
           </div>
         </div>
