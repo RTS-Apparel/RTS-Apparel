@@ -3,7 +3,6 @@ import { ArrowLeft, Bot, Send, ImagePlus, X, ShoppingBag } from "lucide-react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { aiChat } from "../lib/ai";
-import { useDataStore } from "../store/dataStore";
 import ChatOrderForm from "../components/ai/ChatOrderForm";
 
 interface ChatTurn {
@@ -75,9 +74,9 @@ export const ChatPage: React.FC = () => {
     setIsLoading(true);
     try {
       const response = await aiChat(content, history.slice(0, -1), "en", photo);
-      setMessages((prev) => [...prev, { id: `ai-${Date.now()}`, role: "assistant", content: response.reply || "Maazrat, abhi jawab nahi mil saka. Dobara koshish karein.", timestamp: formattedTime() }]);
+      setMessages((prev) => [...prev, { id: `ai-${Date.now()}`, role: "assistant", content: response.reply || "Sorry, I could not get a reply just now. Please try again.", timestamp: formattedTime() }]);
     } catch {
-      setMessages((prev) => [...prev, { id: `ai-error-${Date.now()}`, role: "assistant", content: "Maazrat Bhai, connection mein masla aa gaya. Thori dair baad dobara koshish karein.", timestamp: formattedTime() }]);
+      setMessages((prev) => [...prev, { id: `ai-error-${Date.now()}`, role: "assistant", content: "A connection issue interrupted the chat. Please try again in a moment.", timestamp: formattedTime() }]);
     } finally {
       setIsLoading(false);
       inputRef.current?.focus();
@@ -85,7 +84,7 @@ export const ChatPage: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-[120] flex items-end justify-end bg-black/25 p-2 backdrop-blur-[2px] sm:items-center sm:p-5" onMouseDown={(event) => { if (event.target === event.currentTarget) navigate(-1); }}>
+    <div className="fixed inset-0 z-[120] flex items-end justify-end bg-black/25 p-2 backdrop-blur-[2px] sm:items-center sm:p-5" onMouseDown={(event) => { if (event.target === event.currentTarget) navigate("/"); }}>
       <main className="flex h-[min(820px,calc(100dvh-24px))] w-full max-w-[460px] flex-col overflow-hidden rounded-2xl border border-white/70 bg-[#F4F4F4] text-[#1A1A1A] shadow-[0_24px_90px_rgba(0,0,0,0.28)] sm:h-[min(820px,calc(100dvh-40px))]">
         <header className="shrink-0 border-b border-[#333333] bg-[#111111] text-white shadow-lg">
           <div className="mx-auto flex h-[68px] w-full max-w-4xl items-center gap-3 px-3 sm:px-6">
