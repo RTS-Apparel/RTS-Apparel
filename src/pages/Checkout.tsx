@@ -256,6 +256,7 @@ export const CheckoutPage: React.FC = () => {
                 <input
                   id="cust-name"
                   type="text"
+                  autoComplete="name"
                   required
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
@@ -273,6 +274,7 @@ export const CheckoutPage: React.FC = () => {
                 <input
                   id="cust-phone"
                   type="tel"
+                  autoComplete="tel"
                   required
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
@@ -292,6 +294,7 @@ export const CheckoutPage: React.FC = () => {
               <input
                 id="cust-city-search"
                 type="search"
+                autoComplete="address-level2"
                 value={citySearch}
                 onChange={(e) => setCitySearch(e.target.value)}
                 placeholder="Type city name to find it..."
@@ -347,6 +350,7 @@ export const CheckoutPage: React.FC = () => {
                 <input
                   id="cust-other-city"
                   type="text"
+                  autoComplete="address-level2"
                   required
                   value={otherCity}
                   onChange={(e) => setOtherCity(e.target.value)}
@@ -365,6 +369,7 @@ export const CheckoutPage: React.FC = () => {
               </label>
               <textarea
                 id="cust-address"
+                autoComplete="street-address"
                 rows={2}
                 required
                 value={deliveryAddress}
@@ -492,6 +497,7 @@ export const CheckoutPage: React.FC = () => {
                   <input
                     id="trx-id"
                     type="text"
+                    autoComplete="off"
                     required
                     value={paymentReference}
                     onChange={(e) => setPaymentReference(e.target.value)}
@@ -575,6 +581,7 @@ export const CheckoutPage: React.FC = () => {
             <input
               id="ord-notes"
               type="text"
+              autoComplete="off"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="e.g. Call before delivery"
