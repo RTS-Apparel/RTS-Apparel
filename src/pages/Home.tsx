@@ -318,6 +318,9 @@ export const HomePage: React.FC = () => {
                 p.category_id === cat.id || p.category_slug === cat.slug
             ).length;
             const catName = getCategoryName(cat, language);
+            const categoryImage = cat.image_url || activeProducts.find((product) =>
+              product.category_id === cat.id || product.category_slug === cat.slug
+            )?.images?.[0];
             return (
               <motion.div
                 key={cat.id}
@@ -334,7 +337,7 @@ export const HomePage: React.FC = () => {
                 >
                   <div className="relative z-10 flex items-start justify-between gap-2">
                     <div className="flex min-w-0 items-center gap-3">
-                      <CategoryIcon name={catName} slug={cat.slug} size="lg" imageUrl={cat.image_url} iconKey={cat.icon_key} />
+                      <CategoryIcon name={catName} slug={cat.slug} size="lg" imageUrl={categoryImage} iconKey={cat.icon_key} />
                       <div>
                       <h3 className="font-serif-display text-lg font-bold text-[#FFFFFF] group-hover:-translate-y-0.5 transition-all duration-300">
                         {catName}
