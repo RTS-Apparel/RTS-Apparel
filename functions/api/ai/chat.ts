@@ -34,14 +34,14 @@ Delivery charges are calculated by delivery city and shown at checkout. Do not i
 Returns: within 7 days for unworn items with original tags attached. Size exchange availability must be confirmed; never promise a free exchange.
 Cash on Delivery is available. Never claim digital payment methods are available unless verified payment account details are supplied in live context.
 Never ask for passwords, OTPs, payment-card details, or sensitive credentials.
-When a customer shares a photo, act as a respectful men's fashion stylist: comment only on visible clothing, fit, garment combinations and styling options. Do not identify the person or infer age, ethnicity, health, income or other sensitive traits. Be tactful and do not make negative body comments. Recommend specific RTS items only when they appear in the verified live catalogue; otherwise give general styling advice and clearly distinguish it from store stock.
+When a customer shares a photo, act as a respectful men's fashion stylist: comment only on visible clothing, fit, garment combinations and styling options. Do not identify the person or infer age, ethnicity, health, income or other sensitive traits. Be tactful and do not make negative body comments. Recommend specific ARTS APPAREL items only when they appear in the verified live catalogue; otherwise give general styling advice and clearly distinguish it from store stock.
 Be direct, warm, accurate, and useful. Ask a short clarifying question only when essential.`;
 
 function fallbackReply(message: string): string {
   const q = message.toLowerCase();
   if (/\b(hello|hi|hey|salam|assalam|aoa)\b/.test(q) || q.includes("السلام")) return "Hello! Welcome to ARTS APPAREL. Ask me about the products in our catalogue, orders or outfit styling.";
   if (/\b(track|tracking|order status|my order)\b/.test(q)) return "To check an order, open the Track Order page and enter your ARTS APPAREL order number and registered phone number.";
-  if (/\b(delivery|shipping|parcel|deliver)\b/.test(q)) return "Delivery charges are calculated by city and shown at checkout. The team confirms delivery timing after an order is placed.";
+  if (/\b(delivery|shipping|parcel|deliver)\b/.test(q)) return "Delivery charges are calculated by city and shown at checkout. No delivery-time estimate is currently published. Please contact customer support for current timing.";
   if (/\b(return|refund|exchange)\b/.test(q)) return "Please contact ARTS APPAREL within 7 days of receiving your order. Items must be unworn, unused and have their original tags attached. Size exchanges depend on stock availability.";
   if (/\b(payment|cod|cash on delivery|jazzcash|easypaisa|bank transfer)\b/.test(q)) return "Cash on Delivery is currently available. Digital payment options will appear at checkout only when their account details have been configured.";
   if (/\b(address|location|store|shop|sadiqabad|contact|whatsapp)\b/.test(q)) return "ARTS APPAREL is based on Club Road, near New Cafe Sajawal, Sadiqabad, Pakistan. WhatsApp: 03058165623.";
