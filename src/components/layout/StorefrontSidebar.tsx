@@ -14,8 +14,9 @@ import { CategoryIcon } from "../common/CategoryIcon";
 
 const StorefrontSidebar: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen, onClose }) => {
   const location = useLocation();
+  const products = useDataStore((s) => s.products);
   const categories = useDataStore((s) => s.categories)
-    .filter((category) => category.is_active)
+    .filter((category) => category.is_active && products.some((product) => product.is_active && (product.category_id === category.id || product.category_slug === category.slug)))
     .sort((a, b) => a.display_order - b.display_order);
   const language = useLanguageStore((s) => s.language);
   const siteSettings = useDataStore((s) => s.siteSettings);
