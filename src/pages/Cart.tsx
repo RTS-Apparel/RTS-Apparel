@@ -52,7 +52,7 @@ export const CartPage: React.FC = () => {
         </h1>
         <p className="text-sm text-[#666666]">{t.emptyBagSub}</p>
         <Link
-          to="/category/kurta-shalwar"
+          to="/products/all"
           className="btn-primary-futuristic inline-flex items-center gap-2 px-6 py-3 rounded-[6px] bg-[#E63946] text-[#FFFFFF] font-semibold text-sm hover:bg-[#C1121F]"
         >
           <span>{t.browseCollections}</span>
