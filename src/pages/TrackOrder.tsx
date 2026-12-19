@@ -104,6 +104,7 @@ export const TrackOrderPage: React.FC = () => {
             <Search className="w-4 h-4 text-[#666666] absolute left-3.5 top-3.5" />
             <input
               type="text"
+              autoComplete="off"
               required
               value={orderNumInput}
               onChange={(e) => setOrderNumInput(e.target.value)}
@@ -117,6 +118,7 @@ export const TrackOrderPage: React.FC = () => {
             <Phone className="w-4 h-4 text-[#666666] absolute left-3.5 top-3.5" />
             <input
               type="tel"
+              autoComplete="tel"
               required
               value={phoneInput}
               onChange={(e) => setPhoneInput(e.target.value)}
