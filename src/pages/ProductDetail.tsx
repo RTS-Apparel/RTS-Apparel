@@ -46,6 +46,10 @@ export const ProductDetail: React.FC = () => {
   const product = activeProducts.find((p) => p.id === id || slugify(p.name_en) === id);
   const category = categories.find((c) => c.id === product?.category_id);
 
+  useEffect(() => {
+    if (product && id !== slugify(product.name_en)) navigate(`/product/${slugify(product.name_en)}`, { replace: true });
+  }, [product?.id, id, navigate]);
+
   const [selectedSize, setSelectedSize] = useState(
     product?.sizes[1] || product?.sizes[0] || "M"
   );
