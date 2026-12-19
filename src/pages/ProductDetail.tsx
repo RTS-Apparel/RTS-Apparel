@@ -196,7 +196,7 @@ export const ProductDetail: React.FC = () => {
           </p>
           <div className="flex flex-wrap gap-2 text-xs font-medium">
             <span className="rounded-full border border-[#E0E0E0] bg-[#F5F5F5] px-3 py-2 text-[#1A1A1A]">Cash on Delivery Available</span>
-            <span className="rounded-full border border-[#E0E0E0] bg-[#F5F5F5] px-3 py-2 text-[#1A1A1A]">Delivery: 3–5 working days across Pakistan</span>
+            <span className="rounded-full border border-[#E0E0E0] bg-[#F5F5F5] px-3 py-2 text-[#1A1A1A]">{STORE_POLICIES.delivery.customerMessage}</span>
           </div>
 
           {/* Size Selector */}
