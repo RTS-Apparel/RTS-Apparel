@@ -294,11 +294,10 @@ export const CheckoutPage: React.FC = () => {
               <input
                 id="cust-city-search"
                 type="search"
-                autoComplete="address-level2"
+                autoComplete="off"
                 value={citySearch}
                 onChange={(e) => setCitySearch(e.target.value)}
                 placeholder="Type city name to find it..."
-                autoComplete="off"
                 className="w-full h-11 px-3.5 rounded-[6px] bg-[#FFFFFF] border border-[#E0E0E0] text-sm text-[#1A1A1A] placeholder:text-[#999999] focus:border-2 focus:border-[#E63946] focus:outline-none"
               />
               <label
