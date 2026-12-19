@@ -97,7 +97,7 @@ export const CategoryPage: React.FC = () => {
           />
         </div>
         <div className="lg:col-span-9">
-          <ProductGrid products={filteredProducts} categories={categories} />
+          <ProductGrid products={filteredProducts} categories={categories} emptyMessage={selectedSize || selectedColor || onlyDiscounted || maxPrice < 15000 ? "No products match the selected filters." : "No products in this category yet."} />
         </div>
       </div>
     </motion.main>
