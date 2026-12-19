@@ -18,6 +18,7 @@ import { LuxuryImage } from "../components/common/LuxuryImage";
 import { CUSTOMER_TRANSLATIONS, getProductName } from "../lib/i18n";
 import { pageVariants } from "../lib/animations";
 import { PageHeading } from "../components/layout/PageHeading";
+import { STORE_POLICIES } from "../lib/storePolicies";
 
 export const CartPage: React.FC = () => {
   const {
@@ -35,7 +36,7 @@ export const CartPage: React.FC = () => {
 
   const activeCities = allDeliveryRates.filter((r) => r.is_active);
   const deliveryCharge =
-    activeCities.find((r) => r.city_name === selectedCity)?.charge ?? 250;
+    activeCities.find((r) => r.city_name === selectedCity)?.charge ?? STORE_POLICIES.delivery.fallbackCharge;
 
   if (enrichedItems.length === 0) {
     return (
