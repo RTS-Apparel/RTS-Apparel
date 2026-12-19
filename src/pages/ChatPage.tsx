@@ -28,7 +28,7 @@ export const ChatPage: React.FC = () => {
   const [messages, setMessages] = useState<ChatTurn[]>([{
     id: "welcome-msg",
     role: "assistant",
-    content: "Assalam o Alaikum Bhai! 👋\nMain ARTS APPAREL ka AI Fashion Assistant hun. Products, sizes, orders aur outfit styling ke bare mein pooch sakte hain. Apni photo bhej kar bhi mashwara le sakte hain.",
+    content: "Hello! 👋 I’m the ARTS APPAREL AI Fashion Assistant. Ask me about the products currently in our catalogue, sizes, orders or outfit styling. You can also upload a photo for styling advice.",
     timestamp: formattedTime(),
   }]);
   const messagesRef = useRef<HTMLDivElement | null>(null);
@@ -46,17 +46,17 @@ export const ChatPage: React.FC = () => {
     setPhotoError("");
     if (!file) return;
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-      setPhotoError("Sirf JPG, PNG ya WebP photo upload karein.");
+      setPhotoError("Please upload a JPG, PNG or WebP image.");
       return;
     }
     if (file.size > 4 * 1024 * 1024) {
-      setPhotoError("Photo 4 MB se chhoti honi chahiye.");
+      setPhotoError("The photo must be smaller than 4 MB.");
       return;
     }
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === "string") setSelectedPhoto({ dataUrl: reader.result, name: file.name });
-      else setPhotoError("Photo read nahi ho saki. Dobara try karein.");
+      else setPhotoError("The photo could not be read. Please try again.");
     };
     reader.onerror = () => setPhotoError("Photo read nahi ho saki. Dobara try karein.");
     reader.readAsDataURL(file);
@@ -111,16 +111,16 @@ export const ChatPage: React.FC = () => {
                 <span className="mt-1 px-1 text-[10px] text-[#888888]">{message.timestamp}</span>
               </motion.div>
             ))}
-            {showOrderForm && <ChatOrderForm onClose={() => setShowOrderForm(false)} onOrderPlaced={(orderNumber) => setMessages((prev) => [...prev, { id: `order-${Date.now()}`, role: "assistant", content: `Shukriya! Aapka order ${orderNumber} successfully submit ho gaya. Admin Panel ke Orders section mein yeh order available hoga.`, timestamp: formattedTime() }])} />}
-            {isLoading && <div className="inline-flex items-center gap-2 rounded-2xl border border-[#E5E5E5] bg-white px-4 py-3 text-xs text-[#666666]"><span className="flex gap-1"><i className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#E63946]" /><i className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#E63946] [animation-delay:120ms]" /><i className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#E63946] [animation-delay:240ms]" /></span>AI stylist jawab tayyar kar raha hai...</div>}
+            {showOrderForm && <ChatOrderForm onClose={() => setShowOrderForm(false)} onOrderPlaced={(orderNumber) => setMessages((prev) => [...prev, { id: `order-${Date.now()}`, role: "assistant", content: `Thank you! Your order ${orderNumber} has been submitted. The store team can review it in the order management panel.`, timestamp: formattedTime() }])} />}
+            {isLoading && <div className="inline-flex items-center gap-2 rounded-2xl border border-[#E5E5E5] bg-white px-4 py-3 text-xs text-[#666666]"><span className="flex gap-1"><i className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#E63946]" /><i className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#E63946] [animation-delay:120ms]" /><i className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#E63946] [animation-delay:240ms]" /></span>The AI stylist is preparing a reply...</div>}
           </div>
         </section>
 
         <footer className="shrink-0 border-t border-[#E3E3E3] bg-white pb-[env(safe-area-inset-bottom)]">
           <div className="mx-auto w-full max-w-4xl px-3 pb-3 pt-3 sm:px-6">
-            <div className="flex gap-2 overflow-x-auto pb-3">
-              {["Delivery kitne din mein?", "Mere liye outfit suggest karo", "Size chart dikhao"].map((prompt) => <button key={prompt} type="button" onClick={() => setInput(prompt)} className="shrink-0 rounded-full border border-[#E2E2E2] bg-[#FAFAFA] px-3 py-2 text-[11px] text-[#333333] hover:border-[#E63946]">{prompt}</button>)}
-              <button type="button" onClick={() => setShowOrderForm((value) => !value)} className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#E8B7BB] bg-[#FFF7F7] px-3 py-2 text-[11px] font-semibold text-[#B4232E]"><ShoppingBag size={13} /> Order place karein</button>
+            <div className="flex flex-wrap gap-2 pb-3">
+              {["What products are available?", "Suggest an outfit for me", "What sizes are available?"].map((prompt) => <button key={prompt} type="button" onClick={() => setInput(prompt)} className="max-w-full rounded-full border border-[#E2E2E2] bg-[#FAFAFA] px-3 py-2 text-[11px] text-[#333333] hover:border-[#E63946]">{prompt}</button>)}
+              <button type="button" onClick={() => setShowOrderForm((value) => !value)} className="inline-flex max-w-full items-center gap-1 rounded-full border border-[#E8B7BB] bg-[#FFF7F7] px-3 py-2 text-[11px] font-semibold text-[#B4232E]"><ShoppingBag size={13} /> Place an order</button>
             </div>
             {selectedPhoto && (
               <div className="mb-2 flex items-center gap-2 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] p-2">
@@ -133,10 +133,10 @@ export const ChatPage: React.FC = () => {
             <form onSubmit={sendMessage} className="flex items-end gap-2">
               <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(event) => { handlePhoto(event.target.files?.[0]); event.currentTarget.value = ""; }} />
               <button type="button" onClick={() => fileInputRef.current?.click()} disabled={isLoading} aria-label="Attach outfit photo" title="Send a photo for outfit advice" className="flex h-12 w-11 shrink-0 items-center justify-center rounded-xl border border-[#DADADA] bg-[#FAFAFA] text-[#555] hover:border-[#E63946] disabled:opacity-40"><ImagePlus size={20} /></button>
-              <textarea ref={inputRef} rows={1} value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void sendMessage(); } }} placeholder="Apna sawal likhein ya photo bhejein..." aria-label="Message" className="min-h-12 min-w-0 flex-1 resize-y rounded-xl border border-[#DADADA] bg-[#FAFAFA] px-4 py-3 text-sm text-[#1A1A1A] outline-none focus:border-[#E63946]" />
+              <textarea ref={inputRef} rows={1} value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void sendMessage(); } }} placeholder="Type your question or attach a photo..." aria-label="Message" className="min-h-12 min-w-0 flex-1 resize-y rounded-xl border border-[#DADADA] bg-[#FAFAFA] px-4 py-3 text-sm text-[#1A1A1A] outline-none focus:border-[#E63946]" />
               <button type="submit" disabled={(!input.trim() && !selectedPhoto) || isLoading} aria-label="Send message" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E63946] text-white hover:bg-[#C1121F] disabled:cursor-not-allowed disabled:opacity-40"><Send size={19} /></button>
             </form>
-            <p className="mt-2 text-center text-[10px] text-[#999999]">Photo sirf AI styling request ke liye process hoti hai; RTS database mein save nahi hoti.</p>
+            <p className="mt-2 text-center text-[10px] text-[#999999]">Photos are processed for styling advice and are not stored in the ARTS APPAREL store database.</p>
           </div>
         </footer>
       </main>
