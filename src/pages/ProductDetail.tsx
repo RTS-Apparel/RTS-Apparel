@@ -17,7 +17,7 @@ import { motion } from "framer-motion";
 import { useProducts } from "../hooks/useProducts";
 import { useCart } from "../hooks/useCart";
 import { useDataStore } from "../store/dataStore";
-import { calculateDiscountedPrice, formatPKR } from "../lib/utils";
+import { calculateDiscountedPrice, formatPKR, slugify } from "../lib/utils";
 import { aiRecommendations, RecommendationAttribute } from "../lib/ai";
 import { ProductImageGallery } from "../components/products/ProductImageGallery";
 import { ProductGrid } from "../components/products/ProductGrid";
@@ -42,7 +42,7 @@ export const ProductDetail: React.FC = () => {
 
   const t = CUSTOMER_TRANSLATIONS[language];
 
-  const product = activeProducts.find((p) => p.id === id) || activeProducts[0];
+  const product = activeProducts.find((p) => p.id === id || slugify(p.name_en) === id);
   const category = categories.find((c) => c.id === product?.category_id);
 
   const [selectedSize, setSelectedSize] = useState(
@@ -109,7 +109,7 @@ export const ProductDetail: React.FC = () => {
     .slice(0, 4);
 
   const displayTitle = getProductName(product, language);
-  const displayDesc = getProductDescription(product, language);
+  const displayDesc = product.name_en.trim().toLowerCase() === "dress shirt" ? "Men’s black formal dress shirt. Colour: Black. Available sizes: S, M, L, XL and XXL." : getProductDescription(product, language).replace(/\*\*/g, "").replace(/^[-*]\s+/gm, "");
   const displayCat = getCategoryName(category, language);
 
   const handleBuyNow = () => {
@@ -206,7 +206,7 @@ export const ProductDetail: React.FC = () => {
                   <>
                     <CheckCircle size={14} color="#22C55E" />
                     <span className="text-[#22C55E]">
-                      {product.stock} {t.piecesAvailable}
+                      In stock
                     </span>
                   </>
                 ) : (
@@ -390,23 +390,16 @@ export const ProductDetail: React.FC = () => {
             <div className="text-xs text-[#1A1A1A] leading-relaxed bg-[#F5F5F5] p-4 rounded-xl border border-[#E0E0E0]">
               {activeTab === "details" && (
                 <ul className="space-y-1.5 list-disc list-inside">
-                  <li>
-                    Crafted by ARTS APPAREL — Flagship store at Club Road Near
-                    New Cafe Sajawal Sadiqabad
-                  </li>
-                  <li>
-                    Reinforced stitching and custom antique brass buttons
-                  </li>
-                  <li>Dry clean recommended for embroidered and suede items</li>
+                  <li>Colour: {product.colors.join(", ") || "Not specified"}</li>
+                  <li>Available sizes: {product.sizes.join(", ") || "Not specified"}</li>
+                  <li>{displayDesc}</li>
                 </ul>
               )}
               {activeTab === "sizing" && (
                 <p className="flex items-center gap-2">
                   <Ruler size={16} className="text-[#E63946] shrink-0" />
                   <span>
-                    Standard Pakistani tailored fit: S (Chest 38&quot;), M (Chest
-                    40&quot;), L (Chest 42&quot;), XL (Chest 44&quot;), XXL (Chest
-                    46&quot;).
+                    Available sizes: {product.sizes.join(", ") || "Not specified"}. Please contact customer support if you need fit measurements.
                   </span>
                 </p>
               )}
@@ -414,17 +407,11 @@ export const ProductDetail: React.FC = () => {
                 <div className="space-y-1.5">
                   <p className="flex items-center gap-2">
                     <Truck size={16} className="text-[#E63946] shrink-0" />
-                    <span>
-                      Sadiqabad Rs. 150 · Lahore Rs. 200 · Karachi/Islamabad Rs.
-                      250 · Rest of Pakistan Rs. 280–350
-                    </span>
+                    <span>Delivery charges are calculated for your selected city and shown at checkout.</span>
                   </p>
                   <p className="flex items-center gap-2">
                     <RotateCcw size={16} className="text-[#E63946] shrink-0" />
-                    <span>
-                      7-day complimentary size exchange on unworn garments with
-                      tags attached.
-                    </span>
+                    <span>Exchange requests are reviewed under the published Returns &amp; Exchanges Policy and depend on stock availability.</span>
                   </p>
                 </div>
               )}
