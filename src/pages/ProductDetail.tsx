@@ -114,7 +114,7 @@ export const ProductDetail: React.FC = () => {
     .slice(0, 4);
 
   const displayTitle = getProductName(product, language);
-  const displayDesc = product.name_en.trim().toLowerCase() === "dress shirt" ? "Men’s black formal dress shirt. Colour: Black. Available sizes: S, M, L, XL and XXL." : getProductDescription(product, language).replace(/\*\*/g, "").replace(/^[-*]\s+/gm, "");
+  const displayDesc = product.name_en.trim().toLowerCase() === "dress shirt" ? "Men’s black formal dress shirt. Colour: black. Available sizes: " + product.sizes.join(", ") + "." : getProductDescription(product, language).replace(/\*\*/g, "").replace(/^[-*]\s+/gm, "");
   const displayCat = getCategoryName(category, language);
 
   const handleBuyNow = () => {
