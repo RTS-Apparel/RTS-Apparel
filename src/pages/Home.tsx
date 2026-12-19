@@ -336,7 +336,7 @@ export const HomePage: React.FC = () => {
                         {catName}
                       </h3>
                       <p className="text-xs text-[#CCCCCC] mt-1 font-mono">
-                        {count} {t.itemsCount}
+                        {count} {count === 1 ? "item" : t.itemsCount}
                       </p>
                       </div>
                     </div>
