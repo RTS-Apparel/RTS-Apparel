@@ -43,7 +43,7 @@ function fallbackReply(message: string): string {
   if (/\b(track|tracking|order status|my order)\b/.test(q)) return "To check an order, open the Track Order page and enter your ARTS APPAREL order number and registered phone number.";
   if (/\b(delivery|shipping|parcel|deliver)\b/.test(q)) return "Delivery charges are calculated by city and shown at checkout. No delivery-time estimate is currently published. Please contact customer support for current timing.";
   if (/\b(return|refund|exchange)\b/.test(q)) return "Please contact ARTS APPAREL within 7 days of receiving your order. Items must be unworn, unused and have their original tags attached. Size exchanges depend on stock availability.";
-  if (/\b(payment|cod|cash on delivery|jazzcash|easypaisa|bank transfer)\b/.test(q)) return "Cash on Delivery is currently available. Digital payment options will appear at checkout only when their account details have been configured.";
+  if (/\b(payment|cod|cash on delivery|jazzcash|easypaisa|bank transfer)\b/.test(q)) return "Please use only the payment methods currently displayed at checkout. Digital transfer methods appear only after the store has configured their account details.";
   if (/\b(address|location|store|shop|sadiqabad|contact|whatsapp)\b/.test(q)) return "ARTS APPAREL is based on Club Road, near New Cafe Sajawal, Sadiqabad, Pakistan. WhatsApp: 03058165623.";
   return "I’m sorry, the AI service is temporarily unavailable. Please try again or contact ARTS APPAREL on WhatsApp at 03058165623.";
 }
@@ -82,6 +82,26 @@ async function loadLiveContext(env: Env, request: Request, message: string): Pro
   } catch (error) {
     console.error("Supabase product context error:", error);
     sections.push("Live product catalogue could not be loaded. Do not guess.");
+  }
+
+  try {
+    const settingsUrl = new URL("/rest/v1/site_settings", baseUrl);
+    settingsUrl.searchParams.set("select", "key,value");
+    settingsUrl.searchParams.set("key", "in.(jazzcash_number,easypaisa_number,bank_name,bank_account_title,bank_iban)");
+    const settingsResponse = await fetch(settingsUrl, { headers });
+    if (settingsResponse.ok) {
+      const settings = await settingsResponse.json() as Array<{ key: string; value: string | null }>;
+      const values = Object.fromEntries(settings.map((setting) => [setting.key, setting.value?.trim() || ""]));
+      const methods = ["Cash on Delivery"];
+      if (values.jazzcash_number) methods.push("JazzCash");
+      if (values.easypaisa_number) methods.push("EasyPaisa");
+      if (values.bank_name && values.bank_account_title && values.bank_iban) methods.push("Bank Transfer");
+      sections.push("PAYMENT METHODS CURRENTLY CONFIGURED IN STORE SETTINGS: " + methods.join(", ") + ". Do not recommend payment methods outside this list.");
+    } else {
+      sections.push("Payment settings could not be verified. Tell customers to use only methods displayed at checkout.");
+    }
+  } catch {
+    sections.push("Payment settings could not be verified. Tell customers to use only methods displayed at checkout.");
   }
 
   const bearer = request.headers.get("Authorization") || "";
