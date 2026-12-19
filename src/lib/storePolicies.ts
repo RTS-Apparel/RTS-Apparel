@@ -13,7 +13,7 @@ export const STORE_POLICIES = {
   },
   payments: {
     cashOnDelivery: true,
-    digitalMethodsMessage: "Digital transfer methods appear only after their account details are configured in Admin Settings.",
+    digitalMethodsMessage: "Choose from the payment methods currently available at checkout.",
   },
 } as const;
 
