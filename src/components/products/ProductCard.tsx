@@ -18,6 +18,7 @@ import {
   getProductName,
 } from "../../lib/i18n";
 import { cardVariants } from "../../lib/animations";
+import { slugify } from "../../lib/utils";
 
 interface ProductCardProps {
   product: Product;
@@ -106,7 +107,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       className="h-full"
     >
       <Link
-        to={`/product/${product.id}`}
+        to={`/product/${slugify(product.name_en)}`}
         className="group h-full rounded-xl bg-[#FFFFFF] border border-[#E0E0E0] hover:border-[#E63946] transition-all duration-300 flex flex-col overflow-hidden shadow-xs hover:shadow-md"
       >
         {/* Product image area using OptimizedImage and useInView */}
@@ -170,18 +171,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </div>
 
           <div className="space-y-3">
-            <div className="pt-2 border-t border-[#E0E0E0] flex items-baseline justify-between gap-2">
-              <div className="flex items-baseline gap-2 font-mono tabular-nums">
+            <div className="pt-2 border-t border-[#E0E0E0] flex flex-col gap-2">
+              <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1 font-mono tabular-nums">
                 <span className="text-xs sm:text-sm font-bold text-[#E63946] whitespace-nowrap">
                   {formatPKR(finalPrice)}
                 </span>
                 {discountPercent > 0 && (
-                  <span className="text-xs text-[#999999] line-through">
+                  <span className="whitespace-nowrap text-xs text-[#999999] line-through">
                     {formatPKR(product.price)}
                   </span>
                 )}
               </div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#666666] truncate">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#666666] leading-relaxed break-words">
                 {product.sizes.join(" · ")}
               </span>
             </div>
