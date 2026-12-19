@@ -72,7 +72,7 @@ export const CategoryPage: React.FC = () => {
     >
       <PageHeading
         title={displayCat}
-        subtitle={`${filteredProducts.length} ${t.itemsCount} · Premium Men's Fashion`}
+        subtitle={`${filteredProducts.length} ${filteredProducts.length === 1 ? "item" : t.itemsCount} · ARTS APPAREL`}
         breadcrumbs={[
           { label: t.home, href: "/" },
           { label: displayCat },
