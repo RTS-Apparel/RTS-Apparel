@@ -174,7 +174,7 @@ export const ProductDetail: React.FC = () => {
               {displayTitle}
             </h1>
 
-            <div className="flex items-baseline gap-3 pt-2">
+            <div className="flex flex-wrap items-baseline gap-3 pt-2">
               <span className="text-3xl font-mono font-bold text-[#E63946] tabular-nums">
                 {formatPKR(finalPrice)}
               </span>
