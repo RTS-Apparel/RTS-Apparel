@@ -8,20 +8,20 @@ type LegalSection = { heading: string; paragraphs: string[] };
 const pages: Record<string, { title: string; subtitle: string; sections: LegalSection[] }> = {
   "/privacy": {
     title: "Privacy Policy",
-    subtitle: "How AARTS APPAREL handles customer information",
+    subtitle: "How ARTS APPAREL handles customer information",
     sections: [
       { heading: "Information we collect", paragraphs: ["When you create an account or place an order, we may collect your name, email address, phone number, delivery address, order details and payment transaction reference. We use this information to provide store services and customer support."] },
       { heading: "How information is used", paragraphs: ["We use customer information to process and deliver orders, maintain account security, respond to enquiries, manage returns and improve the shopping experience. We do not ask customers to share passwords, one-time codes or full payment-card credentials with our team."] },
       { heading: "Photos and the AI fashion assistant", paragraphs: ["If you upload a photo to the AI fashion assistant, the image is sent to Cloudflare Workers AI so the assistant can provide clothing and styling suggestions. ARTS APPAREL does not save the uploaded photo in its store database. The selected photo remains in the active chat page and may be sent again with follow-up questions until you remove it or leave the page. Only upload photos you have permission to share."] },
       { heading: "Storage and service providers", paragraphs: ["Account, order and store records are processed through our hosted database and infrastructure providers. We use service providers to operate the website, protect it and deliver requested features. Information may be retained for order, accounting, security and legal purposes."] },
-      { heading: "Your choices and contact", paragraphs: ["You may contact us to request help with your account information or privacy questions. Some order records may need to be retained for legitimate business or legal requirements. Contact AARTS APPAREL at artsapparel@gmail.com or WhatsApp 03058165623."] },
+      { heading: "Your choices and contact", paragraphs: ["You may contact us to request help with your account information or privacy questions. Some order records may need to be retained for legitimate business or legal requirements. Contact ARTS APPAREL at artsapparel@gmail.com or WhatsApp 03058165623."] },
     ],
   },
   "/terms": {
     title: "Terms & Conditions",
-    subtitle: "Conditions for using the AARTS APPAREL online store",
+    subtitle: "Conditions for using the ARTS APPAREL online store",
     sections: [
-      { heading: "Orders and availability", paragraphs: ["Submitting an order is a request to purchase. Orders are subject to product availability, stock validation, delivery details and confirmation by AARTS APPAREL. Product images are illustrative; colours may look slightly different on different screens."] },
+      { heading: "Orders and availability", paragraphs: ["Submitting an order is a request to purchase. Orders are subject to product availability, stock validation, delivery details and confirmation by ARTS APPAREL. Product images are illustrative; colours may look slightly different on different screens."] },
       { heading: "Prices and payments", paragraphs: ["Prices are displayed in Pakistani Rupees (PKR). The final order total, including applicable delivery charges and discounts, is shown at checkout. Digital payment instructions and account details must be checked on the website at the time of purchase. Never send passwords, OTPs or card PINs to anyone."] },
       { heading: "Delivery", paragraphs: [STORE_POLICIES.delivery.customerMessage + " No delivery-time estimate is currently published. Please contact customer support for current timing. Please provide a complete and reachable delivery address and phone number."] },
       { heading: "Accounts and acceptable use", paragraphs: ["You are responsible for keeping your account credentials private and for providing accurate order information. Do not misuse the website, attempt unauthorised access, submit fraudulent orders or interfere with store services."] },
@@ -32,7 +32,7 @@ const pages: Record<string, { title: string; subtitle: string; sections: LegalSe
     title: "Return & Exchange Policy",
     subtitle: "Our current return and exchange requirements",
     sections: [
-      { heading: "Return window and condition", paragraphs: ["Please contact AARTS APPAREL within " + STORE_POLICIES.returns.requestWindowDays + " days of receiving your order if you need to request a return. " + STORE_POLICIES.returns.condition + " Keep the original packaging until your request is reviewed."] },
+      { heading: "Return window and condition", paragraphs: ["Please contact ARTS APPAREL within " + STORE_POLICIES.returns.requestWindowDays + " days of receiving your order if you need to request a return. " + STORE_POLICIES.returns.condition + " Keep the original packaging until your request is reviewed."] },
       { heading: "How to request help", paragraphs: ["Share your order number, registered phone number and a brief description of the issue with our support team before sending an item back. We will confirm the next steps and whether the request is eligible."] },
       { heading: "Size exchanges", paragraphs: [STORE_POLICIES.returns.exchangeAvailability] },
       { heading: "Refunds and delivery costs", paragraphs: [STORE_POLICIES.returns.shippingAndRefunds + " Do not assume a refund or exchange is approved until you receive confirmation."] },
