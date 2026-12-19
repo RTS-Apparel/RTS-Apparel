@@ -21,6 +21,7 @@ import {
   getBannerTitle,
   getCategoryName,
 } from "../lib/i18n";
+import { STORE_POLICIES } from "../lib/storePolicies";
 import {
   categoryFlipVariants,
   buttonHover,
@@ -234,14 +235,14 @@ export const HomePage: React.FC = () => {
             delay: 0,
           },
           {
-            title: "Delivery in 3–5 Working Days",
-            description: "Reliable delivery across Pakistan",
+            title: "City-Based Delivery Charges",
+            description: STORE_POLICIES.delivery.customerMessage,
             Icon: Truck,
             delay: 0.1,
           },
           {
-            title: "100% Original Products",
-            description: "Authentic quality you can trust",
+            title: "Product Details & Availability",
+            description: "See listed colours, sizes and live stock availability on each product page.",
             Icon: ShieldCheck,
             delay: 0.2,
           },
