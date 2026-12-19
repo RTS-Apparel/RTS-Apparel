@@ -2,7 +2,7 @@ export const STORE_POLICIES = {
   delivery: {
     pricingSource: "city_delivery_rates",
     customerMessage: "Delivery charges are calculated by delivery city and shown at checkout.",
-    timingMessage: "Delivery timing is confirmed with the customer after order placement.",
+    timingMessage: "No delivery-time estimate is currently published. Please contact customer support for current timing.",
   },
   returns: {
     requestWindowDays: 7,
